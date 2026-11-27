@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://catraca.local/schemas/project-state.schema.json",
+  "title": "Catraca project state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "sourceBrief", "lastUpdated", "features"],
+  "properties": {
+    "project": {"type": "string", "minLength": 1},
+    "sourceBrief": {"const": "docs/enunciado.md"},
+    "lastUpdated": {"type": "string", "format": "date"},
+    "features": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {"$ref": "#/$defs/feature"}
+    }
+  },
+  "$defs": {
+    "nullableString": {"type": ["string", "null"]},
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "wave", "dependsOn", "status", "openSpecChangeId",
+        "branch", "pullRequest", "evaluatedCommit", "latestEvaluationResult",
+        "latestEvaluationReport", "blockers"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^F0[1-7]$"},
+        "name": {"type": "string", "minLength": 1},
+        "wave": {"type": "integer", "minimum": 0},
+        "dependsOn": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^F0[1-7]$"},
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": ["specified", "in_progress", "implemented", "approved", "completed"]
+        },
+        "openSpecChangeId": {"type": "string", "minLength": 1},
+        "branch": {"$ref": "#/$defs/nullableString"},
+        "pullRequest": {"$ref": "#/$defs/nullableString"},
+        "evaluatedCommit": {"$ref": "#/$defs/nullableString"},
+        "latestEvaluationResult": {"enum": [null, "PASS", "FAIL"]},
+        "latestEvaluationReport": {"$ref": "#/$defs/nullableString"},
+        "blockers": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"latestEvaluationResult": {"const": null}}},
+          "then": {
+            "properties": {
+              "evaluatedCommit": {"type": "null"},
+              "latestEvaluationReport": {"type": "null"}
+            }
+          },
+          "else": {
+            "properties": {
+              "evaluatedCommit": {"type": "string", "minLength": 1},
+              "latestEvaluationReport": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["approved", "completed"]}}},
+          "then": {
+            "properties": {"latestEvaluationResult": {"const": "PASS"}}
+          }
+        }
+      ]
+    }
+  }
+}

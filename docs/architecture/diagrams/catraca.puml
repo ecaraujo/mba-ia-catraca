@@ -1,0 +1,190 @@
+@startuml C1-System-Context
+title C1 - Contexto do sistema Catraca
+left to right direction
+actor Visitante
+actor Participante
+actor Organizador
+actor Parceiro
+actor Avaliador
+rectangle "Catraca MVP" as Catraca
+cloud "Gateway simulado" as Gateway
+Visitante --> Catraca : consulta vitrine
+Participante --> Catraca : compra / meus ingressos
+Organizador --> Catraca : gerencia evento / check-in / painel
+Parceiro --> Catraca : API X-Api-Key
+Catraca --> Gateway : processa pagamento simulado
+Avaliador --> Catraca : fluxo de aceitação e gates
+@enduml
+
+@startuml C2-Containers
+title C2 - Containers do monólito
+left to right direction
+actor User
+rectangle "Docker Compose" {
+  component "Web/API\nDjango + DRF + Templates\nGunicorn" as App
+  database "PostgreSQL\nmodelos e outbox" as DB
+  queue "Redis\ntransporte Celery" as Redis
+  component "Celery worker\ngateway simulado" as Worker
+}
+User --> App : HTTP
+App --> DB : transações
+App --> Redis : publicar tentativa após commit
+Redis --> Worker : tentativa por ID
+Worker --> DB : ler e transicionar ticket
+Worker --> Redis : reconciliação/ack
+@enduml
+
+@startuml C3-Components
+title C3 - Componentes Django
+left to right direction
+component "Django Views / Templates" as Web
+component "DRF Partner API" as API
+component "Identity & Authorization" as IAM
+component "Event Management" as Events
+component "Ticketing Service" as Tickets
+component "Payment Outbox / Worker" as Payments
+component "Cancellation & Reporting" as Reports
+database "PostgreSQL" as DB
+queue "Redis" as Q
+Web --> IAM
+Web --> Events
+Web --> Tickets
+Web --> Reports
+API --> Events : list sellable
+API --> Tickets : purchase / ticket lookup
+Tickets --> IAM : participant identity
+Tickets --> Events : lock / capacity / state
+Tickets --> DB
+Tickets --> Payments : create payment attempt
+Payments --> Q
+Payments --> DB
+Reports --> DB : aggregate / state transitions
+@enduml
+
+@startuml Sequence-Purchase
+title Compra e resposta assíncrona
+actor Participante
+participant "Django View / DRF" as HTTP
+participant "Ticketing Service" as Svc
+database PostgreSQL as DB
+queue Redis
+participant Worker
+participant Gateway
+Participante -> HTTP : compra com cartão simulado
+HTTP -> Svc : create_purchase
+Svc -> DB : BEGIN; lock Event; valida estado/vaga
+Svc -> DB : insert Ticket(pending, price snapshot) + Outbox
+Svc -> DB : COMMIT
+Svc --> HTTP : ticket pending
+HTTP --> Participante : resposta sem aguardar gateway
+DB -> Redis : publisher envia attempt ID após commit
+Redis -> Worker : task
+Worker -> Gateway : simular final e atraso
+Gateway --> Worker : approved/declined
+Worker -> DB : transição condicional de pending
+@enduml
+
+@startuml Sequence-Async-Payment
+title Processamento e reconciliação do pagamento
+participant "Outbox Publisher" as Publisher
+database PostgreSQL as DB
+queue Redis
+participant Worker
+participant "Gateway simulado" as Gateway
+Publisher -> DB : buscar attempts não publicados
+DB --> Publisher : attempt IDs
+Publisher -> Redis : publicar ID
+Redis -> Worker : entregar (pode duplicar)
+Worker -> DB : lock Event -> Ticket; verificar estado
+Worker -> Gateway : obter decisão simulada
+Gateway --> Worker : resultado
+Worker -> DB : CAS pending -> confirmed/declined
+Worker -> DB : idempotência/ack
+... broker/worker indisponível ...
+Publisher -> DB : reconciliar outbox pendente
+@enduml
+
+@startuml Sequence-Concurrent-Purchases
+title Compras concorrentes em uma lotação
+actor "30 clientes" as Clients
+participant "Compra HTTP" as HTTP
+participant "Ticketing Service" as Svc
+database "PostgreSQL (lock Event)" as DB
+Clients -> HTTP : 30 POSTs simultâneos
+HTTP -> Svc : 30 create_purchase
+loop serialização por Event
+  Svc -> DB : SELECT FOR UPDATE Event
+  DB --> Svc : lock e ocupação atual
+  alt ainda há vaga (5 primeiras)
+    Svc -> DB : criar Ticket pending
+    Svc --> HTTP : 202
+  else lotação atingida (25 restantes)
+    Svc --> HTTP : 409 sold_out
+  end
+end
+note over DB : ocupados nunca excedem capacity=5
+@enduml
+
+@startuml Sequence-Cancel-Event
+title Cancelamento e resposta tardia do gateway
+actor Organizador
+participant "Event/Cancellation Service" as Svc
+database PostgreSQL as DB
+participant Worker
+Organizador -> Svc : cancelar evento publicado
+Svc -> DB : BEGIN; lock Event
+Svc -> DB : Event=cancelled
+Svc -> DB : pending->cancelled; confirmed->refunded
+Svc -> DB : COMMIT (<=10s)
+Svc --> Organizador : cancelado
+... resposta tardia ...
+Worker -> DB : lock Event/Ticket, avaliar estado
+DB --> Worker : ticket terminal/evento cancelled
+Worker -> DB : não altera status
+@enduml
+
+@startuml Sequence-Checkin
+title Validação do check-in
+actor Organizador
+participant "Check-in View" as View
+participant "Ticketing Service" as Svc
+database PostgreSQL as DB
+Organizador -> View : código + event URL
+View -> Svc : check_in(event, code)
+Svc -> DB : resolve code e vínculo ao evento
+alt código inválido/outro evento
+ Svc --> View : Ingresso inválido para este evento
+else evento cancelado
+ Svc --> View : Evento cancelado
+else ticket não confirmado
+ Svc --> View : Ingresso não confirmado
+else já utilizado
+ Svc --> View : Ingresso já utilizado
+else válido
+ Svc -> DB : checked_in=true (status permanece confirmed)
+ Svc --> View : Entrada liberada
+end
+@enduml
+
+@startuml State-Event
+title Estado do evento
+[*] --> draft : criar
+draft --> published : publicar
+published --> cancelled : cancelar (irreversível)
+cancelled --> [*]
+note right of cancelled : sem editar, republicar ou novas vendas
+@enduml
+
+@startuml State-Ticket
+title Estado do ingresso
+[*] --> pending : compra aceita / ocupa vaga
+pending --> confirmed : gateway aprova
+pending --> declined : gateway recusa / libera vaga
+pending --> cancelled : evento cancelado
+confirmed --> refunded : evento cancelado
+declined --> [*]
+cancelled --> [*]
+refunded --> [*]
+note right of confirmed : check-in é atributo independente;
+note right of confirmed : checked_in não muda status nem ocupação
+@enduml

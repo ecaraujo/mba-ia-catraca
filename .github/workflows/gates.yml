@@ -1,0 +1,25 @@
+name: container-gates
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create local environment file
+        run: cp .env.example .env
+      - name: Run the same container gates as developers
+        run: bash scripts/gates.sh
+      - name: Check evaluation report immutability
+        env:
+          REPORT_DIFF_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          REPORT_DIFF_HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: bash scripts/check-evaluation-report-immutability.sh
