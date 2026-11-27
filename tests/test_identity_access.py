@@ -1,0 +1,187 @@
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import pytest
+from apps.accounts.authorization import organizer_owned, organizer_required, participant_owned
+from apps.accounts.models import User
+from django.contrib.auth.models import AnonymousUser
+from django.core.exceptions import PermissionDenied
+from django.test import Client, RequestFactory
+from django.urls import reverse
+from playwright.sync_api import sync_playwright
+
+
+@pytest.mark.django_db
+def test_registration_normalizes_email_hashes_password_and_never_accepts_role():
+    client = Client(enforce_csrf_checks=True)
+    url = reverse("accounts:register")
+    assert client.get(url).status_code == 200
+    csrf_token = client.cookies["csrftoken"].value
+
+    response = client.post(
+        url,
+        {
+            "name": "Ana",
+            "email": "  ANA@Example.Test ",
+            "password": "A-strong-password-2026",
+            "role": User.Role.ORGANIZER,
+            "csrfmiddlewaretoken": csrf_token,
+        },
+    )
+    assert response.status_code == 302
+    user = User.objects.get(email="ana@example.test")
+    assert user.role == User.Role.PARTICIPANT
+    assert user.password != "A-strong-password-2026"
+    assert user.check_password("A-strong-password-2026")
+
+    duplicate = client.post(
+        url,
+        {
+            "name": "Ana 2",
+            "email": "Ana@example.test",
+            "password": "A-strong-password-2026",
+            "csrfmiddlewaretoken": csrf_token,
+        },
+    )
+    assert duplicate.status_code == 200
+    assert User.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_login_normalizes_email_allows_seeded_roles_and_logout_is_post_only():
+    participant = User.objects.create_user(
+        email="participant@example.test", password="Valid-pass-98765", name="P"
+    )
+    organizer = User.objects.create_user(
+        email="owner@example.test",
+        password="Valid-pass-98765",
+        name="O",
+        role=User.Role.ORGANIZER,
+    )
+    client = Client()
+    login_url = reverse("accounts:login")
+
+    bad_login = client.post(
+        login_url, {"username": "participant@example.test", "password": "wrong"}
+    )
+    assert bad_login.status_code == 200
+    assert bad_login.context["form"].errors["__all__"]
+
+    good_login = client.post(
+        login_url,
+        {"username": "  PARTICIPANT@Example.Test ", "password": "Valid-pass-98765"},
+    )
+    assert good_login.status_code == 302
+    assert int(client.session["_auth_user_id"]) == participant.id
+    assert client.get(reverse("accounts:logout")).status_code == 405
+    assert client.post(reverse("accounts:logout")).status_code == 302
+    assert "_auth_user_id" not in client.session
+
+    organizer_login = client.post(
+        login_url, {"username": organizer.email.upper(), "password": "Valid-pass-98765"}
+    )
+    assert organizer_login.status_code == 302
+    assert int(client.session["_auth_user_id"]) == organizer.id
+
+
+def test_registration_is_csrf_protected():
+    client = Client(enforce_csrf_checks=True)
+    response = client.post(
+        reverse("accounts:register"),
+        {"name": "Ana", "email": "ana@example.test", "password": "Valid-pass-98765"},
+    )
+    assert response.status_code == 403
+
+
+@pytest.mark.django_db
+def test_registration_rejects_invalid_email_and_weak_password():
+    client = Client()
+    response = client.post(
+        reverse("accounts:register"),
+        {"name": "Ana", "email": "not-an-email", "password": "123"},
+    )
+    assert response.status_code == 200
+    assert "email" in response.context["form"].errors
+    assert "password" in response.context["form"].errors
+    assert not User.objects.exists()
+
+
+def test_organizer_required_redirects_anonymous_and_denies_participant():
+    @organizer_required
+    def protected(_request):
+        from django.http import HttpResponse
+
+        return HttpResponse("secret")
+
+    factory = RequestFactory()
+    request = factory.get("/organizer/secret/?page=2")
+    request.user = AnonymousUser()
+    response = protected(request)
+    assert response.status_code == 302
+    assert response["Location"] == "/accounts/login/?next=/organizer/secret/%3Fpage%3D2"
+
+    request.user = SimpleNamespace(is_authenticated=True, role=User.Role.PARTICIPANT)
+    with pytest.raises(PermissionDenied):
+        protected(request)
+
+    request.user = SimpleNamespace(is_authenticated=True, role=User.Role.ORGANIZER)
+    assert protected(request).content == b"secret"
+
+
+def test_owned_queryset_helpers_always_apply_role_and_owner_filter():
+    organizer = SimpleNamespace(is_authenticated=True, role=User.Role.ORGANIZER, id=17)
+    participant = SimpleNamespace(is_authenticated=True, role=User.Role.PARTICIPANT, id=29)
+    anonymous = AnonymousUser()
+
+    events = Mock()
+    organizer_owned(events, organizer)
+    events.filter.assert_called_once_with(owner_id=17)
+
+    denied_events = Mock()
+    organizer_owned(denied_events, participant)
+    denied_events.none.assert_called_once_with()
+
+    tickets = Mock()
+    participant_owned(tickets, participant)
+    tickets.filter.assert_called_once_with(participant_id=29)
+
+    denied_tickets = Mock()
+    participant_owned(denied_tickets, organizer)
+    denied_tickets.none.assert_called_once_with()
+
+    anonymous_events = Mock()
+    organizer_owned(anonymous_events, anonymous)
+    anonymous_events.none.assert_called_once_with()
+
+    anonymous_tickets = Mock()
+    participant_owned(anonymous_tickets, anonymous)
+    anonymous_tickets.none.assert_called_once_with()
+
+
+@pytest.mark.django_db(transaction=True)
+def test_playwright_registration_login_and_csrf_protected_logout(live_server):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+
+        page.goto(f"{live_server.url}{reverse('accounts:register')}")
+        page.get_by_label("Nome").fill("Ana Playwright")
+        page.get_by_label("E-mail").fill("ana.playwright@example.test")
+        page.get_by_label("Senha").fill("A-strong-password-2026")
+        page.get_by_role("button", name="Criar conta").click()
+        assert page.url.endswith(reverse("accounts:login"))
+
+        page.get_by_label("E-mail").fill("ANA.PLAYWRIGHT@EXAMPLE.TEST")
+        page.get_by_label("Senha").fill("A-strong-password-2026")
+        page.get_by_role("button", name="Entrar").click()
+        assert page.url == f"{live_server.url}/"
+
+        page.goto(f"{live_server.url}{reverse('accounts:register')}")
+        csrf_token = page.locator("input[name=csrfmiddlewaretoken]").input_value()
+        response = page.request.post(
+            f"{live_server.url}{reverse('accounts:logout')}",
+            headers={"X-CSRFToken": csrf_token},
+        )
+        assert response.status == 200
+        assert response.url.endswith(reverse("accounts:login"))
+        browser.close()
