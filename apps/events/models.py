@@ -55,6 +55,12 @@ class Event(models.Model):
     def price_display(self):
         return Decimal(self.price_cents) / Decimal(100)
 
+    @property
+    def available_seats(self):
+        if self.status == self.Status.CANCELLED:
+            return 0
+        return max(self.capacity - occupied_ticket_count(self.pk), 0)
+
 
 def sellable_events():
     """Single public visibility query shared by storefront and partner API."""

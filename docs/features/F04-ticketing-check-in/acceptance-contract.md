@@ -1,6 +1,6 @@
 # F04 — Contrato de avaliação independente
 
-Status: planejado; nenhuma evidência de execução foi criada.
+Status: implementação local realizada; avaliação independente pendente. Nenhum relatório de avaliação foi criado.
 
 ## Pré-requisitos
 

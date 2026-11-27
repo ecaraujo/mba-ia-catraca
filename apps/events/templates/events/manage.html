@@ -9,6 +9,12 @@
       {% if event.status == "draft" %}
         <form method="post" action="{% url 'events:publish' event_id=event.pk %}">{% csrf_token %}<button type="submit">Publicar evento</button></form>
       {% endif %}
+      {% if event.status != "cancelled" %}
+        <form method="post" action="{% url 'events:check_in' event_id=event.pk %}">
+          {% csrf_token %}<label>Código do ingresso <input name="code" maxlength="8" required></label>
+          <button type="submit">Validar check-in</button>
+        </form>
+      {% endif %}
     </main>
   </body>
 </html>

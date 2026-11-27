@@ -1,9 +1,21 @@
+from django import forms
 from django.contrib import messages
-from django.core.exceptions import ValidationError
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.accounts.authorization import organizer_owned, organizer_required
+from apps.ticketing.contracts import PurchaseCommand
+from apps.ticketing.services import (
+    EventNotSellable,
+    InvalidPurchase,
+    SoldOut,
+    available_seats,
+    check_in_ticket,
+    create_pending_ticket,
+    participant_tickets,
+)
 
 from .forms import EventForm
 from .models import Event, sellable_events
@@ -11,7 +23,73 @@ from .services import publish_event, update_event
 
 
 def storefront(request):
-    return render(request, "events/storefront.html", {"events": sellable_events()})
+    events = list(sellable_events())
+    for event in events:
+        event.display_available_seats = available_seats(event)
+    return render(request, "events/storefront.html", {"events": events})
+
+
+class PurchaseForm(forms.Form):
+    card_number = forms.CharField(max_length=16, min_length=16, strip=True)
+
+    def clean_card_number(self):
+        value = self.cleaned_data["card_number"]
+        if not value.isascii() or not value.isdigit():
+            raise forms.ValidationError("Informe um cartão simulado com 16 dígitos.")
+        return value
+
+
+@login_required
+@require_POST
+def purchase(request, event_id):
+    if getattr(request.user, "role", None) != "participant":
+        raise PermissionDenied
+    event = get_object_or_404(sellable_events(), pk=event_id)
+    form = PurchaseForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, "Informe um cartão simulado com 16 dígitos.")
+        return redirect("events:storefront")
+    try:
+        result = create_pending_ticket(
+            PurchaseCommand(
+                event_id=event.pk,
+                buyer_email=request.user.email,
+                participant_id=request.user.pk,
+                card_number=form.cleaned_data["card_number"],
+            )
+        )
+    except SoldOut:
+        messages.error(request, "Ingressos esgotados")
+        return redirect("events:storefront")
+    except (InvalidPurchase, EventNotSellable):
+        messages.error(request, "Não foi possível realizar a compra.")
+        return redirect("events:storefront")
+    messages.success(request, f"Compra pendente. Código: {result.code}")
+    return redirect("events:my_tickets")
+
+
+@login_required
+def my_tickets(request):
+    if getattr(request.user, "role", None) != "participant":
+        raise PermissionDenied
+    return render(request, "events/my_tickets.html", {"tickets": participant_tickets(request.user)})
+
+
+class CheckInForm(forms.Form):
+    code = forms.CharField(max_length=8, strip=True)
+
+
+@organizer_required
+@require_POST
+def check_in(request, event_id):
+    event = get_object_or_404(organizer_owned(Event.objects.all(), request.user), pk=event_id)
+    form = CheckInForm(request.POST)
+    if form.is_valid():
+        result = check_in_ticket(event_id=event.pk, code=form.cleaned_data["code"])
+        messages.info(request, result.message)
+    else:
+        messages.info(request, "Ingresso inválido para este evento")
+    return redirect("events:manage", event_id=event.pk)
 
 
 @organizer_required
