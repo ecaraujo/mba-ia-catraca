@@ -25,6 +25,11 @@ Fonte canônica dos contratos técnicos congelados por F01 antes das waves. Feat
 - `TicketStatus`: `pending`, `confirmed`, `declined`, `cancelled`, `refunded`. Occupancy inclui pending+confirmed; declined/cancelled/refunded não ocupam. Check-in não altera status.
 - Moeda é sempre integer cents no domínio/DB/API; formulários em reais convertem por decimal exato. Float é proibido.
 
+## Integração do inventário de tickets (F03/F04)
+
+- F04 implementa o modelo canônico como `ticketing.Ticket`, com FK `event` para `events.Event` e os campos/estados definidos acima.
+- Ao validar redução de capacidade, F03 conta somente tickets `pending` e `confirmed` desse modelo. Tickets `declined`, `cancelled` e `refunded` não ocupam vagas.
+
 ## Caso de uso compartilhado de compra
 
 - Command conceitual: `PurchaseCommand(event_id: str, buyer_email: str, participant_id: UUID | null, card_number: str)`.
