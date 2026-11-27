@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-br">
+  <head><meta charset="utf-8"><title>Eventos | Catraca</title></head>
+  <body>
+    <main>
+      <h1>Eventos disponíveis</h1>
+      {% for event in events %}
+        <article>
+          <h2>{{ event.name }}</h2>
+          <p>{{ event.starts_at|date:"d/m/Y H:i" }} · {{ event.location }}</p>
+          <p>R$ {{ event.price_display }}</p>
+        </article>
+      {% empty %}<p>Nenhum evento disponível.</p>{% endfor %}
+    </main>
+  </body>
+</html>
