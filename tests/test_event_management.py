@@ -93,6 +93,24 @@ def test_public_query_only_returns_published(organizer):
     assert draft not in sellable_events()
 
 
+def test_storefront_only_renders_published_events(organizer):
+    common = {
+        "owner": organizer,
+        "starts_at": timezone.now() + timedelta(days=1),
+        "location": "Venue",
+        "capacity": 2,
+        "price_cents": 100,
+    }
+    Event.objects.create(name="Hidden draft name", **common)
+    Event.objects.create(name="Visible published name", status=Event.Status.PUBLISHED, **common)
+
+    response = Client().get("/")
+
+    assert response.status_code == 200
+    assert b"Visible published name" in response.content
+    assert b"Hidden draft name" not in response.content
+
+
 def test_publish_and_edit_lifecycle(organizer):
     event = Event.objects.create(
         owner=organizer,
