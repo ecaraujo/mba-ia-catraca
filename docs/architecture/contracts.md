@@ -9,6 +9,14 @@ Fonte canônica dos contratos técnicos congelados por F01 antes das waves. Feat
 - Participant purchase associa `participant_id`; partner purchase deixa `participant_id = null` e mantém `buyer_email`.
 - IDs de Event e Ticket são strings opacas com prefixos `evt_` e `tkt_`; não interpretar IDs como autorização.
 
+## Helpers de autorização (F02 fornece)
+
+- `organizer_required`: anônimo é redirecionado ao login; usuário autenticado sem papel organizer recebe 403.
+- `organizer_owned(queryset, user)`: para organizer autenticado, filtra por `owner_id=user.id`; para qualquer outro principal, retorna `queryset.none()`.
+- `participant_owned(queryset, user)`: para participant autenticado, filtra por `participant_id=user.id`; para qualquer outro principal, retorna `queryset.none()`.
+- F03 usa `organizer_required` em rotas de gestão e `organizer_owned` para lista, leitura e mutação de eventos. F04 usa `participant_owned` para consultas de ingressos.
+- Views e templates não substituem o escopo da queryset; lookup por ID de objeto protegido ocorre somente depois do filtro de ownership.
+
 ## Evento e ingresso
 
 - `Event`: `id`, `owner_id`, `name`, `starts_at` (timezone-aware), `location`, `capacity` (int >=1), `price_cents` (int >0), `status`.
