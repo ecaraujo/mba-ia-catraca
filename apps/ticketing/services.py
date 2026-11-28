@@ -107,6 +107,9 @@ def create_pending_ticket(command: PurchaseCommand, *, using="default") -> Purch
                     status=Ticket.Status.PENDING,
                     price_cents=event.price_cents,
                 )
+                from apps.payments.services import create_payment_attempt
+
+                create_payment_attempt(ticket, command.card_number, using=using)
             return PurchaseResult(ticket_id=ticket.pk, code=ticket.code, status=ticket.status)
         except IntegrityError:
             if attempt == 4:

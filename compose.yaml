@@ -77,6 +77,30 @@ services:
       retries: 12
       start_period: 20s
 
+  beat:
+    build:
+      context: .
+      target: runtime
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+    command: ["uv", "run", "celery", "-A", "config", "beat", "--loglevel=INFO", "--schedule=/tmp/celerybeat-schedule"]
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "tr '\\000' ' ' </proc/1/cmdline | grep -E 'celery.*beat' >/dev/null"
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+
   tests:
     build:
       context: .
