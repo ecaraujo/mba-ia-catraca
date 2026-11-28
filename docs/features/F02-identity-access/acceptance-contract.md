@@ -1,6 +1,6 @@
 # F02 — Contrato de avaliação independente
 
-Status: planejado; sem resultados de avaliação.
+Status: implementação local testada na suíte integrada Docker (90 testes aprovados); avaliação independente e relatório permanecem pendentes.
 
 ## Pré-requisitos
 

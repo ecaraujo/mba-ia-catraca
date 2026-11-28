@@ -11,5 +11,6 @@ urlpatterns = [
     path("organizer/events/new/", views.create_event, name="create"),
     path("organizer/events/<str:event_id>/", views.manage_event, name="manage"),
     path("organizer/events/<str:event_id>/publish/", views.publish, name="publish"),
+    path("organizer/events/<str:event_id>/cancel/", views.cancel, name="cancel"),
     path("organizer/events/<str:event_id>/check-in/", views.check_in, name="check_in"),
 ]

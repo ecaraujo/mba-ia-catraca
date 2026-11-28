@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.accounts.authorization import organizer_owned, organizer_required
+from apps.reporting.services import event_dashboard
 from apps.ticketing.contracts import PurchaseCommand
 from apps.ticketing.services import (
     EventNotSellable,
@@ -19,7 +20,7 @@ from apps.ticketing.services import (
 
 from .forms import EventForm
 from .models import Event, sellable_events
-from .services import publish_event, update_event
+from .services import cancel_event, publish_event, update_event
 
 
 def storefront(request):
@@ -124,7 +125,11 @@ def manage_event(request, event_id):
         else:
             messages.success(request, "Evento atualizado.")
             return redirect("events:manage", event_id=event.pk)
-    return render(request, "events/manage.html", {"event": event, "form": form})
+    return render(
+        request,
+        "events/manage.html",
+        {"event": event, "form": form, "dashboard": event_dashboard(event)},
+    )
 
 
 @organizer_required
@@ -137,4 +142,20 @@ def publish(request, event_id):
         messages.error(request, "; ".join(exc.messages))
     else:
         messages.success(request, "Evento publicado.")
+    return redirect("events:manage", event_id=event.pk)
+
+
+@organizer_required
+@require_POST
+def cancel(request, event_id):
+    event = get_object_or_404(organizer_owned(Event.objects.all(), request.user), pk=event_id)
+    try:
+        cancel_event(event_id=event.pk, owner_id=request.user.pk)
+    except ValidationError as exc:
+        messages.error(request, "; ".join(exc.messages))
+    else:
+        messages.success(
+            request,
+            "Evento cancelado. Ingressos pendentes cancelados e confirmados estornados.",
+        )
     return redirect("events:manage", event_id=event.pk)

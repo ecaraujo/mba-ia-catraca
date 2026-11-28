@@ -1,6 +1,6 @@
 # F06 — Contrato de avaliação independente
 
-Status: implementação em validação local; cancelamento/painel aguardam integração F07. Não há avaliação independente nem relatório.
+Status: implementação e integração local testadas, inclusive venda parceira em check-in/cancelamento/painel F07. Avaliação independente e relatório permanecem pendentes.
 
 ## Pré-requisitos
 

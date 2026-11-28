@@ -14,5 +14,5 @@
 ## 3. Contract and cross-feature verification
 
 - [x] 3.1 Add contract tests for all routes and auth/errors; verify fields/status/error strings against brief.
-- [ ] 3.2 Add cross-feature tests showing partner tickets appear in inventory, check-in, cancellation and dashboard; verify `scripts/gates.sh`.
+- [x] 3.2 Add cross-feature tests showing partner tickets appear in inventory, check-in, cancellation and dashboard; verify `scripts/gates.sh`.
 - [x] 3.3 Document the fixed contract and local key location in README map without adding real secrets; verify clone-clean instructions identify only local seed credential.
