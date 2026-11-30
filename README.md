@@ -40,11 +40,20 @@ Chave local da API parceira: `catraca-partner-local-key` (`X-Api-Key`).
 - Estado: `docs/project-state.json` (schema: `docs/project-state.schema.json`); instruções de agentes: `AGENTS.md`.
 - Features: `openspec/changes/<change-id>/` contém proposal, design, spec e plano `tasks.md`.
 - Contratos de avaliação: `docs/features/<feature>/acceptance-contract.md`.
-- Relatórios: `docs/features/<feature>/reports/`; ainda não existem relatórios de avaliação independente. F01 aguarda handoff e avaliação em contexto separado. O CI rejeita edição ou remoção de relatórios já existentes; cada avaliação deve criar um arquivo novo.
-- PRs da wave paralela: serão vinculados aqui após existirem PRs reais e mergeados. Não há links de PR nesta etapa.
+- Relatórios independentes: `docs/features/<feature>/reports/`. Os relatórios registram o commit que avaliaram e não devem ser alterados; correções geram um arquivo novo. Os resultados são específicos aos commits informados e não substituem a validação final na `main`.
+
+## Pull requests integrados
+
+- F02 — [PR #4](https://github.com/ecaraujo/mba-ia-catraca/pull/4).
+- F04 — [PR #2](https://github.com/ecaraujo/mba-ia-catraca/pull/2).
+- F05 — [PR #1](https://github.com/ecaraujo/mba-ia-catraca/pull/1).
+- F06 — [PR #3](https://github.com/ecaraujo/mba-ia-catraca/pull/3).
+- F07 — [PR #5](https://github.com/ecaraujo/mba-ia-catraca/pull/5).
+
+F01 foi desenvolvida inicialmente na `main` e F03 não tem PR dedicado encontrado. Portanto, os links acima documentam PRs reais, mas **não comprovam a implementação paralela da wave 1** exigida pelo brief. Não use esta lista como evidência de sobreposição.
 
 ## Decisões técnicas
 
 Stack aprovada: Python 3.13, Django 5.2 LTS, Django REST Framework, Django Templates/Bootstrap, PostgreSQL, Celery/Redis, Gunicorn, pytest, Playwright e Ruff. Versões Python estão travadas em `pyproject.toml`/`uv.lock`; imagens Docker são versionadas em `compose.yaml`/`Dockerfile`.
 
-Contratos e decisões de R07, pagamentos assíncronos e avaliação independente estão em `docs/architecture/contracts.md`, `docs/architecture/adr/` e `AGENTS.md`. Nesta primeira feature, eles são o plano de implementação: o caso de compra e gateway ainda serão entregues por F04/F05, e cada feature só será aprovada por avaliador em contexto separado do implementador.
+Decisões e limites estão em `docs/architecture/contracts.md`, `docs/architecture/adr/` e `AGENTS.md`. R07 usa PostgreSQL e bloqueio transacional do evento; pagamentos simulados assíncronos usam Celery/Redis e registros persistidos para recuperação; avaliações são feitas por avaliador independente e geram relatórios novos. Consulte `docs/features/<feature>/integration.md` para os detalhes específicos de cada feature.
