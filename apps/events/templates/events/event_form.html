@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-br">
+  <head><meta charset="utf-8"><title>{{ title }} | Catraca</title></head>
+  <body>
+    <main><h1>{{ title }}</h1>
+      <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Salvar rascunho</button></form>
+    </main>
+  </body>
+</html>

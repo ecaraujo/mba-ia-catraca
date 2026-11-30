@@ -17,7 +17,7 @@ Para worktrees simultâneos, cada caminho recebe por padrão um nome Compose iso
 ## Endereços
 
 - Web: `http://localhost:8000` (ou a porta configurada por `WEB_PORT`).
-- API parceira (rotas fornecidas pela F06): `http://localhost:8000/api/partner`.
+- API parceira F06: `http://localhost:8000/api/partner` (`GET /events`, `POST /events/{eventId}/purchases`, `GET /tickets/{ticketId}`); contrato e exemplos fixos estão em `docs/enunciado.md` e `docs/architecture/contracts.md`.
 - Health: `http://localhost:8000/health/`.
 
 ## Credenciais locais da seed

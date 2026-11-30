@@ -1,6 +1,6 @@
 # F05 — Contrato de avaliação independente
 
-Status: planejado; sem relatório ou evidência real.
+Status: pronto para avaliação independente. Os testes automatizados de implementação passaram; nenhum veredito independente ou relatório foi produzido.
 
 ## Pré-requisitos
 
