@@ -11,7 +11,7 @@
         <dt>Pendentes</dt><dd>{{ dashboard.pending }}</dd>
         <dt>Check-ins</dt><dd>{{ dashboard.check_ins }}</dd>
         <dt>Vagas disponíveis</dt><dd>{{ dashboard.available_seats }}</dd>
-        <dt>Receita</dt><dd>R$ {{ dashboard.revenue_display }}</dd>
+        <dt>Receita</dt><dd>R$ {{ dashboard.revenue_display|floatformat:2 }}</dd>
         <dt>Estornados</dt><dd>{{ dashboard.refunded }}</dd>
       </dl>
       {% if event.status != "cancelled" %}

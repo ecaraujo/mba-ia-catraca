@@ -18,7 +18,9 @@ from apps.ticketing.services import EventNotSellable, apply_payment_result, crea
 from django.core.exceptions import ValidationError
 from django.db import connections
 from django.test import Client
+from django.urls import reverse
 from django.utils import timezone
+from playwright.sync_api import sync_playwright
 
 PARTNER_KEY = "test-partner-key"
 
@@ -242,6 +244,74 @@ def test_owner_management_page_renders_dashboard_metrics(cancellation_data):
     assert b"Painel do evento" in response.content
     assert b"Confirmados" in response.content
     assert b"R$ 120,25" in response.content
+
+
+@pytest.mark.django_db(transaction=True)
+def test_playwright_cancellation_updates_panel_storefront_and_partner_api(live_server):
+    owner = User.objects.create_user(
+        email="e2e-owner@example.test",
+        password="e2e-password",
+        name="E2E Owner",
+        role="organizer",
+    )
+    PartnerAPIKey.objects.create(
+        label="e2e",
+        key_digest=PartnerAPIKey.digest(PARTNER_KEY),
+        active=True,
+    )
+    event = Event.objects.create(
+        owner=owner,
+        name="Browser cancellation event",
+        starts_at=timezone.now() + timedelta(days=5),
+        location="Venue",
+        capacity=4,
+        price_cents=10000,
+        status=Event.Status.PUBLISHED,
+    )
+    confirmed = ticket(
+        event,
+        status=Ticket.Status.CONFIRMED,
+        price_cents=10000,
+        checked_in=True,
+    )
+    pending = ticket(event, status=Ticket.Status.PENDING, price_cents=12000)
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.goto(f"{live_server.url}{reverse('accounts:login')}")
+        page.get_by_label("E-mail").fill(owner.email)
+        page.get_by_label("Senha").fill("e2e-password")
+        page.get_by_role("button", name="Entrar").click()
+
+        page.goto(f"{live_server.url}{reverse('events:manage', args=(event.pk,))}")
+        assert page.locator("dd").all_text_contents() == ["1", "1", "1", "2", "R$ 100,00", "0"]
+        page.get_by_role("button", name="Cancelar evento").click()
+
+        assert page.locator("dd").all_text_contents() == ["0", "0", "0", "0", "R$ 0,00", "1"]
+        assert "Evento cancelado" in page.locator("main").inner_text()
+
+        page.goto(f"{live_server.url}{reverse('events:storefront')}")
+        assert "Browser cancellation event" not in page.locator("body").inner_text()
+        api_events = page.request.get(
+            f"{live_server.url}/api/partner/events",
+            headers={"X-Api-Key": PARTNER_KEY},
+        )
+        assert api_events.status == 200
+        assert api_events.json() == []
+        unavailable = page.request.post(
+            f"{live_server.url}/api/partner/events/{event.pk}/purchases",
+            headers={"X-Api-Key": PARTNER_KEY},
+            data={"buyerEmail": "after-cancel@example.test", "cardNumber": "4000000000000001"},
+        )
+        assert unavailable.status == 404
+        assert unavailable.json() == {"error": "event_not_available"}
+        browser.close()
+
+    confirmed.refresh_from_db()
+    pending.refresh_from_db()
+    assert confirmed.status == Ticket.Status.REFUNDED
+    assert pending.status == Ticket.Status.CANCELLED
 
 
 def test_purchase_and_cancellation_race_respects_event_lock_order(transactional_db, monkeypatch):
