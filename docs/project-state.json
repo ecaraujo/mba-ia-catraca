@@ -50,7 +50,7 @@
       "latestEvaluationResult": "PASS",
       "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-11-30-fbb9babe-independent-final.md",
       "blockers": [
-        "Não foi encontrado PR dedicado de F03. Confirmar a integração dos artefatos da feature na main e registrar o handoff/merge; a avaliação PASS cobre o snapshot integrado F07 fbb9babe."
+        "O código de apps/events está na main, mas não foi encontrado PR dedicado de F03; a trilha específica da feature e a evidência de paralelismo/PR da wave 1 permanecem sem confirmação. A avaliação PASS cobre o snapshot integrado F07 fbb9babe."
       ]
     },
     {
