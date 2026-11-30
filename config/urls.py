@@ -1,9 +1,12 @@
 from django.http import JsonResponse
-from django.urls import path
+from django.urls import include, path
 
 
 def health(_request):
     return JsonResponse({"status": "ok"})
 
 
-urlpatterns = [path("health/", health, name="health")]
+urlpatterns = [
+    path("health/", health, name="health"),
+    path("accounts/", include("apps.accounts.urls")),
+]

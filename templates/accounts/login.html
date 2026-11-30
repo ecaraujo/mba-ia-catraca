@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-br">
+  <head><meta charset="utf-8"><title>Entrar | Catraca</title></head>
+  <body>
+    <main>
+      <h1>Entrar na Catraca</h1>
+      {% if messages %}<ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button type="submit">Entrar</button>
+      </form>
+      <p><a href="{% url 'accounts:register' %}">Criar conta</a></p>
+    </main>
+  </body>
+</html>
