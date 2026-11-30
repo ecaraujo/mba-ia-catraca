@@ -3,34 +3,121 @@
   "sourceBrief": "docs/enunciado.md",
   "lastUpdated": "2026-11-30",
   "features": [
-    {"id":"F01","name":"Foundation and Harness","wave":0,"dependsOn":[],"status":"in_progress","openSpecChangeId":"f01-foundation-and-harness","branch":"main","pullRequest":null,"evaluatedCommit":"8a8c557fbbc1a43cf214bc7286b521eb087d3da5","latestEvaluationResult":"FAIL","latestEvaluationReport":"docs/features/F01-foundation/reports/2026-11-30-8a8c557-independent-gitbash.md","blockers":["F01-C07 continua pendente até haver PRs reais e evidência da wave paralela.","O relatório e o estado já foram commitados; C08 precisa de reavaliação sobre esse commit. Linux/macOS não foram testados."]},
-    {"id":"F02","name":"Identity and Access","wave":1,"dependsOn":["F01"],"status":"implemented","openSpecChangeId":"f02-identity-access","branch":"feature/f02-identity-access","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["A branch remota foi publicada; PR e integração ainda não foram realizados. O relatório independente não está presente neste snapshot."]},
-    {"id":"F03","name":"Event Management","wave":1,"dependsOn":["F01"],"status":"in_progress","openSpecChangeId":"f03-event-management","branch":"feature/f03-event-management","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["As tasks 2.2 e 2.3 permanecem abertas nesta change; a avaliação integrada PASS e seu relatório estão no snapshot F07, ainda não integrado aqui.","A branch remota foi publicada; PR e integração ainda não foram realizados."]},
-    {"id":"F04","name":"Ticketing, Seat Allocation and Check-in","wave":2,"dependsOn":["F01","F02","F03"],"status":"implemented","openSpecChangeId":"f04-ticketing-check-in","branch":"feature/f04-ticketing-check-in","pullRequest":null,"evaluatedCommit":"e0c4238bc46c4fa77d0b781446b68f76f5787229","latestEvaluationResult":"PASS","latestEvaluationReport":"docs/features/F04-ticketing-check-in/reports/2026-11-30-e0c4238-independent.md","blockers":["Avaliação independente PASS commitada; branch remota publicada, mas PR/integração ainda pendentes."]},
-    {"id":"F02","name":"Identity and Access","wave":1,"dependsOn":["F01"],"status":"implemented","openSpecChangeId":"f02-identity-access","branch":"feature/f02-identity-access","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["A branch F02 foi publicada no remoto; PR e integração ainda não foram realizados. O relatório independente ainda não está integrado a este snapshot."]},
-    {"id":"F03","name":"Event Management","wave":1,"dependsOn":["F01"],"status":"in_progress","openSpecChangeId":"f03-event-management","branch":"feature/f03-event-management","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["As tasks 2.2 e 2.3 permanecem abertas nesta change; dependem da integração F04 para validar ocupação e snapshot de preço.","A branch F03 foi publicada; PR e integração ainda não foram realizados."]},
-    {"id":"F04","name":"Ticketing, Seat Allocation and Check-in","wave":2,"dependsOn":["F01","F02","F03"],"status":"implemented","openSpecChangeId":"f04-ticketing-check-in","branch":"feature/f04-ticketing-check-in","pullRequest":"https://github.com/ecaraujo/mba-ia-catraca/pull/2","evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["PR #2 está aberto; avaliação independente PASS existe na branch F04, mas o relatório ainda não está integrado a este snapshot."]},
-    {"id":"F05","name":"Asynchronous Payment Processing","wave":3,"dependsOn":["F01","F04"],"status":"implemented","openSpecChangeId":"f05-payment-processing","branch":"feature/f05-payment-processing","pullRequest":"https://github.com/ecaraujo/mba-ia-catraca/pull/1","evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["PR #1 está aberto; a avaliação integrada PASS e seu relatório ainda não foram integrados a este snapshot."]},
-    {"id":"F06","name":"Partner API","wave":3,"dependsOn":["F01","F03","F04"],"status":"in_progress","openSpecChangeId":"f06-partner-api","branch":"feature/f06-partner-api","pullRequest":"https://github.com/ecaraujo/mba-ia-catraca/pull/3","evaluatedCommit":"0ca398e5ff49a75f8d03660c2ea6f139559cd9c5","latestEvaluationResult":"FAIL","latestEvaluationReport":"docs/features/F06-partner-api/reports/2026-11-30-0ca398e-independent.md","blockers":["C01–C06 e C08 passaram; C07/C09 dependem da integração F07 e do painel.","A avaliação isolada observou duas falhas em testes de pagamento; o gate integrado posterior passou 90/90, então essa falha não se reproduziu no snapshot integrado.","PR #3 está aberto; a avaliação integrada PASS existe na branch F07, mas ainda não está integrada aqui."]},
-    {"id":"F01","name":"Foundation and Harness","wave":0,"dependsOn":[],"status":"in_progress","openSpecChangeId":"f01-foundation-and-harness","branch":"main","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["Não há remoto GitHub nem PRs reais da wave paralela neste checkout; o mapa de entrega não pode incluir links ou comprovar a sobreposição exigida."]},
-    {"id":"F02","name":"Identity and Access","wave":1,"dependsOn":["F01"],"status":"implemented","openSpecChangeId":"f02-identity-access","branch":"feature/f02-identity-access","pullRequest":null,"evaluatedCommit":"fbb9babea5e2b281a638649f5b10daaf25e09641","latestEvaluationResult":"PASS","latestEvaluationReport":"docs/features/F02-identity-access/reports/2026-11-30-fbb9babe-integrated-independent.md","blockers":["Contrato F02 passou no snapshot integrado; relatórios e integração ainda não estão commitados/mergeados e o gate global do snapshot encontrou duas falhas em pagamentos F05."]},
-    {"id":"F03","name":"Event Management","wave":1,"dependsOn":["F01"],"status":"implemented","openSpecChangeId":"f03-event-management","branch":"feature/f03-event-management","pullRequest":null,"evaluatedCommit":"fbb9babea5e2b281a638649f5b10daaf25e09641","latestEvaluationResult":"PASS","latestEvaluationReport":"docs/features/F03-event-management/reports/2026-11-30-fbb9babe-independent-final.md","blockers":["Contrato F03 passou no snapshot integrado; PR/merge remoto permanece pendente conforme decisão de preservar branches."]},
-    {"id":"F04","name":"Ticketing, Seat Allocation and Check-in","wave":2,"dependsOn":["F01","F02","F03"],"status":"implemented","openSpecChangeId":"f04-ticketing-check-in","branch":"feature/f04-ticketing-check-in","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["Independent evaluation and remote PR handoff remain pending; this implementation is local as requested."]},
-    {"id":"F05","name":"Asynchronous Payment Processing","wave":3,"dependsOn":["F01","F04"],"status":"implemented","openSpecChangeId":"f05-payment-processing","branch":"feature/f05-payment-processing","pullRequest":null,"evaluatedCommit":"fbb9babea5e2b281a638649f5b10daaf25e09641","latestEvaluationResult":"PASS","latestEvaluationReport":"docs/features/F05-payment-processing/reports/2026-11-30-fbb9babe-integrated-independent.md","blockers":["Contrato F05 passou no snapshot integrado; relatório e integração ainda não estão commitados/mergeados conforme fluxo local. Recuperação do broker convergiu sem duplicação, embora dispatch_count tenha chegado a 10 e levado cerca de 110 s."]},
-    {"id":"F06","name":"Partner API","wave":3,"dependsOn":["F01","F03","F04"],"status":"implemented","openSpecChangeId":"f06-partner-api","branch":"feature/f06-partner-api","pullRequest":null,"evaluatedCommit":"fbb9babea5e2b281a638649f5b10daaf25e09641","latestEvaluationResult":"PASS","latestEvaluationReport":"docs/features/F06-partner-api/reports/2026-11-30-fbb9babe-integrated-independent.md","blockers":["Contrato F06 passou no snapshot integrado; a integração/PR remotos e o registro de avaliação em main continuam pendentes conforme a decisão de preservar branches."]},
-    {"id":"F07","name":"Event Cancellation and Reporting","wave":4,"dependsOn":["F01","F03","F04","F05","F06"],"status":"in_progress","openSpecChangeId":"f07-cancellation-reporting","branch":"feature/f07-cancellation-reporting","pullRequest":null,"evaluatedCommit":"fbb9babea5e2b281a638649f5b10daaf25e09641","latestEvaluationResult":"FAIL","latestEvaluationReport":"docs/features/F07-cancellation-reporting/reports/2026-11-30-fbb9babe-independent-final-v2.md","blockers":["C01–C09 passaram nos relatórios independentes integrados, incluindo worker real em C04.","C10 e task 3.3 permanecem pendentes: o fluxo completo não foi rodado na main; as branches foram preservadas conforme decisão do usuário.","C11 permanece FAIL: F01 não tem PASS por pendências de PR/imutabilidade; F04 ainda não tem relatório/state disponível no snapshot F07. Os relatórios e updates de estado estão sem commit.","C12 permanece BLOCKED: não há remoto configurado nem PRs reais que comprovem a sobreposição da wave."]}
-    {"id":"F01","name":"Foundation and Harness","wave":0,"dependsOn":[],"status":"in_progress","openSpecChangeId":"f01-foundation-and-harness","branch":null,"pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["No .git metadata or real parallel-wave PRs are available in this checkout, so README task 3.3 cannot include real PR links or complete the required wave evidence."]},
-    {"id":"F02","name":"Identity and Access","wave":1,"dependsOn":["F01"],"status":"implemented","openSpecChangeId":"f02-identity-access","branch":"feature/f02-identity-access","pullRequest":null,"evaluatedCommit":"0571d7542ebc9cc1005773adf06e37456aabd573","latestEvaluationResult":"FAIL","latestEvaluationReport":"docs/features/F02-identity-access/reports/2026-11-30-0571d75-independent.md","blockers":["C01–C03 e C08 passaram; C04–C07 permanecem sem comprovação neste commit isolado porque dependem das rotas F03/F04. Reavaliar no snapshot integrado."]},
-    {"id":"F03","name":"Event Management","wave":1,"dependsOn":["F01"],"status":"specified","openSpecChangeId":"f03-event-management","branch":null,"pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":[]},
-    {"id":"F04","name":"Ticketing, Seat Allocation and Check-in","wave":2,"dependsOn":["F01","F02","F03"],"status":"implemented","openSpecChangeId":"f04-ticketing-check-in","branch":"feature/f04-ticketing-check-in","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["Independent evaluation and remote PR handoff remain pending; this implementation is local as requested."]},
-    {"id":"F05","name":"Asynchronous Payment Processing","wave":3,"dependsOn":["F01","F04"],"status":"implemented","openSpecChangeId":"f05-payment-processing","branch":"feature/f05-payment-processing","pullRequest":null,"evaluatedCommit":"2bf3de376bab95cea7240f865d994630e0b17111","latestEvaluationResult":"FAIL","latestEvaluationReport":"docs/features/F05-payment-processing/reports/2026-11-30-2bf3de3-independent.md","blockers":["C01–C08 passaram no commit F05 isolado; C09 depende de cancelamento/painel F07. Reavaliação integrada C01–C09 passou no snapshot F07; integração remota ainda pendente."]},
-    {"id":"F04","name":"Ticketing, Seat Allocation and Check-in","wave":2,"dependsOn":["F01","F02","F03"],"status":"specified","openSpecChangeId":"f04-ticketing-check-in","branch":null,"pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":[]},
-    {"id":"F01","name":"Foundation and Harness","wave":0,"dependsOn":[],"status":"in_progress","openSpecChangeId":"f01-foundation-and-harness","branch":"main","pullRequest":null,"evaluatedCommit":"8a8c557fbbc1a43cf214bc7286b521eb087d3da5","latestEvaluationResult":"FAIL","latestEvaluationReport":"docs/features/F01-foundation/reports/2026-11-30-8a8c557-independent-gitbash.md","blockers":["A validação independente aprovou o harness, seed, gates e health; F01-C07/C08 permanecem FAIL até existirem PRs reais e o relatório/state serem commitados e verificados para imutabilidade.","Linux/macOS não foram testados nesta avaliação; a execução foi em Windows com Git Bash."]},
-    {"id":"F02","name":"Identity and Access","wave":1,"dependsOn":["F01"],"status":"implemented","openSpecChangeId":"f02-identity-access","branch":"feature/f02-identity-access","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["No remote GitHub repository is connected, so this local implementation branch has no PR yet."]},
-    {"id":"F03","name":"Event Management","wave":1,"dependsOn":["F01"],"status":"in_progress","openSpecChangeId":"f03-event-management","branch":"feature/f03-event-management","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":["Tasks 2.2 and 2.3 need ticketing.Ticket integration from F04 to verify occupied inventory and purchase-time price snapshots; F03 contains the integration seam but those cross-feature checks remain pending.","No remote GitHub repository is connected, so this local implementation branch has no PR yet."]},
-    {"id":"F04","name":"Ticketing, Seat Allocation and Check-in","wave":2,"dependsOn":["F01","F02","F03"],"status":"in_progress","openSpecChangeId":"f04-ticketing-check-in","branch":"feature/f04-ticketing-check-in","pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":[]},
-    {"id":"F05","name":"Asynchronous Payment Processing","wave":3,"dependsOn":["F01","F04"],"status":"specified","openSpecChangeId":"f05-payment-processing","branch":null,"pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":[]},
-    {"id":"F06","name":"Partner API","wave":3,"dependsOn":["F01","F03","F04"],"status":"specified","openSpecChangeId":"f06-partner-api","branch":null,"pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":[]},
-    {"id":"F07","name":"Event Cancellation and Reporting","wave":4,"dependsOn":["F01","F03","F04","F05","F06"],"status":"specified","openSpecChangeId":"f07-cancellation-reporting","branch":null,"pullRequest":null,"evaluatedCommit":null,"latestEvaluationResult":null,"latestEvaluationReport":null,"blockers":[]}
+    {
+      "id": "F01",
+      "name": "Foundation and Harness",
+      "wave": 0,
+      "dependsOn": [],
+      "status": "in_progress",
+      "openSpecChangeId": "f01-foundation-and-harness",
+      "branch": "main",
+      "pullRequest": null,
+      "evaluatedCommit": "8a8c557fbbc1a43cf214bc7286b521eb087d3da5",
+      "latestEvaluationResult": "FAIL",
+      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-11-30-8a8c557-independent-gitbash.md",
+      "blockers": [
+        "F01-C07 continua FAIL: há PR real de F02, mas não foi encontrado PR dedicado de F03 para comprovar a entrega paralela da wave 1.",
+        "F01-C08 continua FAIL no relatório mais recente; é necessária nova avaliação da imutabilidade após commit.",
+        "Linux/macOS não foram testados no último relatório independente."
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Identity and Access",
+      "wave": 1,
+      "dependsOn": ["F01"],
+      "status": "implemented",
+      "openSpecChangeId": "f02-identity-access",
+      "branch": "feature/f02-identity-access",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/4",
+      "evaluatedCommit": "fbb9babea5e2b281a638649f5b10daaf25e09641",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-11-30-fbb9babe-integrated-independent.md",
+      "blockers": [
+        "PR #4 foi integrado à main. A avaliação PASS refere-se ao snapshot integrado F07 fbb9babe; falta revalidar a entrega final na main antes de marcar completed."
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Event Management",
+      "wave": 1,
+      "dependsOn": ["F01"],
+      "status": "implemented",
+      "openSpecChangeId": "f03-event-management",
+      "branch": "feature/f03-event-management",
+      "pullRequest": null,
+      "evaluatedCommit": "fbb9babea5e2b281a638649f5b10daaf25e09641",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-11-30-fbb9babe-independent-final.md",
+      "blockers": [
+        "Não foi encontrado PR dedicado de F03. Confirmar a integração dos artefatos da feature na main e registrar o handoff/merge; a avaliação PASS cobre o snapshot integrado F07 fbb9babe."
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "Ticketing, Seat Allocation and Check-in",
+      "wave": 2,
+      "dependsOn": ["F01", "F02", "F03"],
+      "status": "implemented",
+      "openSpecChangeId": "f04-ticketing-check-in",
+      "branch": "feature/f04-ticketing-check-in",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/2",
+      "evaluatedCommit": "e0c4238bc46c4fa77d0b781446b68f76f5787229",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F04-ticketing-check-in/reports/2026-11-30-e0c4238-independent.md",
+      "blockers": [
+        "PR #2 foi integrado à main. A avaliação PASS refere-se ao commit F04 avaliado, não ao HEAD final da main."
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Asynchronous Payment Processing",
+      "wave": 3,
+      "dependsOn": ["F01", "F04"],
+      "status": "implemented",
+      "openSpecChangeId": "f05-payment-processing",
+      "branch": "feature/f05-payment-processing",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/1",
+      "evaluatedCommit": "fbb9babea5e2b281a638649f5b10daaf25e09641",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F05-payment-processing/reports/2026-11-30-fbb9babe-integrated-independent.md",
+      "blockers": [
+        "PR #1 foi integrado à main. A avaliação PASS refere-se ao snapshot integrado F07 fbb9babe; os gates completos ainda devem ser executados no HEAD final da main."
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Partner API",
+      "wave": 3,
+      "dependsOn": ["F01", "F03", "F04"],
+      "status": "implemented",
+      "openSpecChangeId": "f06-partner-api",
+      "branch": "feature/f06-partner-api",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/3",
+      "evaluatedCommit": "fbb9babea5e2b281a638649f5b10daaf25e09641",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F06-partner-api/reports/2026-11-30-fbb9babe-integrated-independent.md",
+      "blockers": [
+        "PR #3 foi integrado à main. A avaliação PASS refere-se ao snapshot integrado F07 fbb9babe; os gates completos ainda devem ser executados no HEAD final da main."
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Event Cancellation and Reporting",
+      "wave": 4,
+      "dependsOn": ["F01", "F03", "F04", "F05", "F06"],
+      "status": "in_progress",
+      "openSpecChangeId": "f07-cancellation-reporting",
+      "branch": "feature/f07-cancellation-reporting",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/5",
+      "evaluatedCommit": "fbb9babea5e2b281a638649f5b10daaf25e09641",
+      "latestEvaluationResult": "FAIL",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-11-30-fbb9babe-independent-final-v2.md",
+      "blockers": [
+        "PR #5 foi integrado à main depois do commit avaliado. C10 exige executar o fluxo completo no HEAD atual da main.",
+        "C11 permanece FAIL porque F01 não tem avaliação PASS; repetir a auditoria independente depois de atualizar as evidências no estado integrado.",
+        "C12 precisa ser reavaliado com PRs reais da mesma wave. Não foi encontrado PR dedicado de F03, então a sobreposição de wave ainda não está comprovada."
+      ]
+    }
   ]
 }
