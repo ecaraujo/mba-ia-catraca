@@ -1,6 +1,6 @@
 # F07 — Contrato de avaliação independente
 
-Status: planejado; não existem relatórios nem resultados de execução.
+Status: implementação e gates locais em andamento; não há avaliação independente nem relatório. Os itens de clone limpo na main e prova de PR dependem da integração/entrega externa.
 
 ## Pré-requisitos
 
