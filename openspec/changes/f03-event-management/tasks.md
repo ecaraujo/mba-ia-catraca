@@ -9,6 +9,6 @@
 ## 2. Management and inventory integration
 
 - [x] 2.1 Implement owner-scoped management URL and edits; verify direct foreign-owner URLs reveal no data and no mutation.
-- [ ] 2.2 Implement capacity edit serialized with ticket reservation contract; verify lowering below pending+confirmed is rejected and increases succeed.
-- [ ] 2.3 Preserve purchase-time price contract for F04; verify an existing ticket snapshot remains unchanged after price edit.
+- [x] 2.2 Implement capacity edit serialized with ticket reservation contract; verify lowering below pending+confirmed is rejected and increases succeed.
+- [x] 2.3 Preserve purchase-time price contract for F04; verify an existing ticket snapshot remains unchanged after price edit.
 - [x] 2.4 Add tests and feature documentation for event lifecycle, integration contracts and R01–R04; verify `scripts/gates.sh`.

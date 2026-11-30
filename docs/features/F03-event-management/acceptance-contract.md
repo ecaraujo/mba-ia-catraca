@@ -1,6 +1,6 @@
 # F03 — Contrato de avaliação independente
 
-Status: planejado; nenhuma evidência de aprovação foi produzida.
+Status: implementação local e integrações com F04–F07 testadas na suíte Docker (90 testes aprovados); avaliação independente e relatório permanecem pendentes.
 
 ## Pré-requisitos
 
