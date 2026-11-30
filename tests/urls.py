@@ -1,4 +1,5 @@
 from django.urls import include, path
+
 from tests.ticketing_http import concurrent_purchase
 
 urlpatterns = [

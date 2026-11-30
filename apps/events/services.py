@@ -1,6 +1,8 @@
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
+from apps.ticketing.models import Ticket
+
 from .models import Event, occupied_ticket_count
 
 
@@ -29,4 +31,19 @@ def publish_event(*, event_id, owner_id, using="default"):
         raise ValidationError("Somente rascunhos podem ser publicados.")
     event.status = Event.Status.PUBLISHED
     event.save(using=using, update_fields=("status",))
+    return event
+
+
+@transaction.atomic
+def cancel_event(*, event_id, owner_id, using="default"):
+    """Cancel atomically, taking the canonical Event lock before any Ticket updates."""
+    event = Event.objects.using(using).select_for_update().get(pk=event_id, owner_id=owner_id)
+    if event.status != Event.Status.PUBLISHED:
+        raise ValidationError("Somente eventos publicados podem ser cancelados.")
+
+    event.status = Event.Status.CANCELLED
+    event.save(using=using, update_fields=("status",))
+    tickets = Ticket.objects.using(using).filter(event_id=event.pk)
+    tickets.filter(status=Ticket.Status.PENDING).update(status=Ticket.Status.CANCELLED)
+    tickets.filter(status=Ticket.Status.CONFIRMED).update(status=Ticket.Status.REFUNDED)
     return event
