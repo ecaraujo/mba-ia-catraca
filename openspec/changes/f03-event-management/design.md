@@ -17,6 +17,7 @@ F01 defines shared event identifiers, lifecycle values, money units and app cont
 - Store capacity as a positive integer and lifecycle as explicit draft/published/cancelled state. Cancellation is irreversible and owned by F07; ordinary event edits must consult that state contract.
 - Keep public listing query centralized and parameterized by sellable state; partner API consumes it rather than reimplementing visibility.
 - Event management URL uses opaque string IDs from F01 and backend owner scope from F02. Templates never provide the sole authorization boundary.
+- Organizer event list is available at `/organizer/events/` and is built from `organizer_owned(Event.objects.all(), request.user)`; it exposes only that principal's events and links to the existing create/manage pages. Participant access is denied and visitors are redirected to login.
 - Capacity edit must serialize with purchase reservation using the event row locking/conditional update contract from F04; do not perform an unprotected count-then-save.
 
 ## Risks / Trade-offs

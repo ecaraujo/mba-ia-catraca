@@ -16,7 +16,7 @@ Fonte: `docs/enunciado.md`; critérios completos e fora de escopo em [`PRD.md`](
 | R10 | PRD-TICKET-04/05 | F04 `Check-in validation order and messages` | F04-C07/C08 |
 | R11 | PRD-CANCEL-01/02/03 | F07 cancellation and terminal state; F05 late gateway guard | F07-C01–C05; F05-C09 |
 | R12 | PRD-REPORT-01/02 | F07 dashboard; F04 independent check-in; F06 channel parity | F07-C06/C07/C08; F06-C09 |
-| R13 | PRD-IAM-02/03, PRD-EVENT-04 | F02 role/ownership authorization; F03 management page; F07 dashboard | F02-C03–C08; F03-C06; F07-C09 |
+| R13 | PRD-IAM-02/03, PRD-EVENT-04 | F02 role/ownership authorization; F03 organizer event list and management page; F07 dashboard | F02-C03–C08; F03-C06/C08; F07-C09 |
 
 ## Dependências e critérios cross-feature
 

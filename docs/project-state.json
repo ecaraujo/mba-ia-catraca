@@ -42,14 +42,16 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "approved",
+      "status": "in_progress",
       "openSpecChangeId": "f03-event-management",
       "branch": "feature/f03-event-management",
       "pullRequest": null,
-      "evaluatedCommit": "11b239b810d52b7726204116d85fc90f3a21f1e6",
+      "evaluatedCommit": "4205f1cf0f11e0c99ef8dcdbd3adb95ffae552a2",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-01-11b239b-independent-subagent-final.md",
-      "blockers": []
+      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-01-4205f1c-independent-regression.md",
+      "blockers": [
+        "A lista de eventos do organizador (passo 11 do enunciado) foi implementada após o commit avaliado; requer avaliação independente no novo commit."
+      ]
     },
     {
       "id": "F04",
@@ -119,12 +121,12 @@
       "openSpecChangeId": "f07-cancellation-reporting",
       "branch": "feature/f07-cancellation-reporting",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/5",
-      "evaluatedCommit": "11b239b810d52b7726204116d85fc90f3a21f1e6",
+      "evaluatedCommit": "4205f1cf0f11e0c99ef8dcdbd3adb95ffae552a2",
       "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-01-11b239b-independent-subagent-final.md",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-01-4205f1c-independent-flow-v2.md",
       "blockers": [
-        "F07-C10 foi FAIL: a avaliação independente não percorreu todos os passos 1–17 na ordem publicada; faltou verificar manualmente a data passada, autenticação negativa nas três rotas e todos os detalhes do fluxo.",
-        "F07-C11 foi FAIL porque o project-state e os relatórios ainda apontavam para avaliações anteriores no commit avaliado; requer reconciliação e nova avaliação independente após commit.",
+        "F07-C10 foi FAIL: o passo 11 do fluxo não passou porque a lista /organizer/events/ retornou 404; a avaliação continuou os checks independentes restantes, mas o fluxo sequencial foi interrompido.",
+        "F07-C11 foi FAIL: no snapshot avaliado, F07 estava registrado como in_progress/FAIL e F03 não tinha avaliação independente da correção de edição. Há também uma circularidade no critério, pois C11 exige que o próprio F07 já esteja PASS antes de registrar o relatório da avaliação atual.",
         "Host Linux/macOS não foi exercitado na avaliação independente."
       ]
     }

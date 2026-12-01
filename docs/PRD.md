@@ -79,7 +79,7 @@ F01 --------------------|           +--> F04 --> +--> F05 --+
 - **PRD-EVENT-01:** criar/editar exige nome, início futuro, local, lotação inteira >=1 e preço >0 em reais; início passado é rejeitado inclusive ao editar (R01).
 - **PRD-EVENT-02:** evento nasce draft e não aparece na vitrine nem API; published não cancelado aparece em ambas e aceita compra (R02).
 - **PRD-EVENT-03:** lotação não reduz abaixo das vagas ocupadas e pode aumentar; preço novo afeta apenas compras futuras (R03).
-- **PRD-EVENT-04:** evento tem URL própria de gestão, limitada ao organizador proprietário (R04, R13).
+- **PRD-EVENT-04:** organizador lista somente eventos próprios na área de gestão e cada evento tem URL própria de gestão, limitada ao organizador proprietário (R04, R13).
 
 ### F04
 - **PRD-TICKET-01:** compra unitária web/API cria ticket pending, ocupa vaga imediatamente e responde sem aguardar gateway (R05–R07).

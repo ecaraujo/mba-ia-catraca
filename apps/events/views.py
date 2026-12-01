@@ -94,6 +94,12 @@ def check_in(request, event_id):
 
 
 @organizer_required
+def organizer_events(request):
+    events = organizer_owned(Event.objects.all(), request.user)
+    return render(request, "events/organizer_events.html", {"events": events})
+
+
+@organizer_required
 def create_event(request):
     form = EventForm(request.POST or None)
     if request.method == "POST" and form.is_valid():

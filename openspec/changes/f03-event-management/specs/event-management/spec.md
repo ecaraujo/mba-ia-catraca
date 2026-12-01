@@ -60,3 +60,14 @@ Each event SHALL have a unique management URL available only to its owning organ
 #### Scenario: Non-owner opens event management
 - **WHEN** another organizer, participant, or visitor requests that URL
 - **THEN** backend authorization exposes no event details
+
+### Requirement: Organizer-owned event listing
+The organizer area SHALL provide a list containing only events owned by the authenticated organizer, with a link to each event's management page and a way to create an event.
+
+#### Scenario: Organizer lists own events
+- **WHEN** an organizer requests the organizer event list
+- **THEN** the list shows that organizer's events and omits events belonging to other organizers
+
+#### Scenario: Non-organizer requests organizer event list
+- **WHEN** a participant or visitor requests the organizer event list
+- **THEN** access is denied or redirected to authentication without exposing event data

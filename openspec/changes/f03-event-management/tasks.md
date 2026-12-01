@@ -12,3 +12,4 @@
 - [x] 2.2 Implement capacity edit serialized with ticket reservation contract; verify lowering below pending+confirmed is rejected and increases succeed.
 - [x] 2.3 Preserve purchase-time price contract for F04; verify an existing ticket snapshot remains unchanged after price edit.
 - [x] 2.4 Add tests and feature documentation for event lifecycle, integration contracts and R01–R04; verify `scripts/gates.sh`.
+- [x] 2.5 Implement an owner-scoped organizer event list with create/manage links; verify owners see only their own events and participant/visitor access is denied.

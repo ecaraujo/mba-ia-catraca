@@ -242,3 +242,49 @@ def test_management_form_preserves_start_time_when_editing(organizer):
     assert update_response.status_code == 302
     assert event.capacity == 3
     assert event.price_cents == 15000
+
+
+def test_organizer_event_list_only_shows_owned_events(organizer):
+    other_organizer = User.objects.create_user(
+        email="other-organizer@example.com",
+        password="test-password",
+        name="Other Organizer",
+        role=User.Role.ORGANIZER,
+    )
+    own_event = Event.objects.create(
+        owner=organizer,
+        name="Organizer A event",
+        starts_at=timezone.now() + timedelta(days=10),
+        location="Venue A",
+        capacity=2,
+        price_cents=10000,
+    )
+    Event.objects.create(
+        owner=other_organizer,
+        name="Organizer B private event",
+        starts_at=timezone.now() + timedelta(days=10),
+        location="Venue B",
+        capacity=2,
+        price_cents=10000,
+    )
+    client = Client()
+    client.force_login(organizer)
+
+    response = client.get("/organizer/events/")
+
+    assert response.status_code == 200
+    assert b"Organizer A event" in response.content
+    assert b"Organizer B private event" not in response.content
+    assert f'href="/organizer/events/{own_event.pk}/"'.encode() in response.content
+
+
+@pytest.mark.parametrize(("role", "expected_status"), [("participant", 403), (None, 302)])
+def test_organizer_event_list_rejects_non_organizers(django_user_model, role, expected_status):
+    client = Client()
+    if role:
+        participant = django_user_model.objects.create_user(
+            email="participant-list@example.com", password="test-password", role=role
+        )
+        client.force_login(participant)
+
+    assert client.get("/organizer/events/").status_code == expected_status

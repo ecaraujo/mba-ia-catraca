@@ -17,5 +17,8 @@ when it creates each ticket.
 
 Organizer management views require F02's `organizer_required` decorator and
 scope every event lookup through `organizer_owned` before accessing the object.
+The organizer list at `/organizer/events/` uses the same owner-scoped queryset;
+it links to event management and creation without disclosing other organizers'
+events.
 Cancellation transitions remain owned by F07; the event service prevents edits
 to terminal cancelled events.
