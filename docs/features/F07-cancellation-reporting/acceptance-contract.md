@@ -1,6 +1,6 @@
 # F07 — Contrato de avaliação independente
 
-Status: implementação e gates locais em andamento; não há avaliação independente nem relatório. Os itens de clone limpo na main e prova de PR dependem da integração/entrega externa.
+Status: avaliação independente do commit `09129cfe69a825cb65a47ca57a956cf536518915`: C01–C10 e C12 PASS; C11 FAIL pela coerência state/report observada no snapshot e sua circularidade. Ver relatório `reports/2026-12-01-09129cf-independent-flow-v3.md`.
 
 ## Pré-requisitos
 

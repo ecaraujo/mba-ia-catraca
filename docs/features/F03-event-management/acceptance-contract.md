@@ -1,6 +1,6 @@
 # F03 — Contrato de avaliação independente
 
-Status: implementação e gates Docker atualizados passaram; F03-C01–C07 têm PASS independente em 4205f1c. A nova listagem C08 e a regressão de formulário aguardam avaliação independente do commit posterior.
+Status: F03-C01–C08 passaram na avaliação independente do commit `09129cfe69a825cb65a47ca57a956cf536518915`; gates Docker completos e suíte específica também passaram.
 
 ## Pré-requisitos
 

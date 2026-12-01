@@ -42,16 +42,14 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f03-event-management",
       "branch": "feature/f03-event-management",
       "pullRequest": null,
-      "evaluatedCommit": "4205f1cf0f11e0c99ef8dcdbd3adb95ffae552a2",
+      "evaluatedCommit": "09129cfe69a825cb65a47ca57a956cf536518915",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-01-4205f1c-independent-regression.md",
-      "blockers": [
-        "A lista de eventos do organizador (passo 11 do enunciado) foi implementada após o commit avaliado; requer avaliação independente no novo commit."
-      ]
+      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-01-09129cf-independent-c08.md",
+      "blockers": []
     },
     {
       "id": "F04",
@@ -121,12 +119,11 @@
       "openSpecChangeId": "f07-cancellation-reporting",
       "branch": "feature/f07-cancellation-reporting",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/5",
-      "evaluatedCommit": "4205f1cf0f11e0c99ef8dcdbd3adb95ffae552a2",
+      "evaluatedCommit": "09129cfe69a825cb65a47ca57a956cf536518915",
       "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-01-4205f1c-independent-flow-v2.md",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-01-09129cf-independent-flow-v3.md",
       "blockers": [
-        "F07-C10 foi FAIL: o passo 11 do fluxo não passou porque a lista /organizer/events/ retornou 404; a avaliação continuou os checks independentes restantes, mas o fluxo sequencial foi interrompido.",
-        "F07-C11 foi FAIL: no snapshot avaliado, F07 estava registrado como in_progress/FAIL e F03 não tinha avaliação independente da correção de edição. Há também uma circularidade no critério, pois C11 exige que o próprio F07 já esteja PASS antes de registrar o relatório da avaliação atual.",
+        "F07-C11 foi FAIL: no snapshot avaliado, F07 ainda estava registrado como in_progress/FAIL e apontava para avaliação anterior; C01–C10 e C12 passaram. A circularidade de C11 impede que o relatório desta avaliação atual já esteja no estado observado.",
         "Host Linux/macOS não foi exercitado na avaliação independente."
       ]
     }
