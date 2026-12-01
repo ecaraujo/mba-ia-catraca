@@ -8,15 +8,14 @@
       "name": "Foundation and Harness",
       "wave": 0,
       "dependsOn": [],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f01-foundation-and-harness",
       "branch": "main",
       "pullRequest": null,
-      "evaluatedCommit": "11b239b810d52b7726204116d85fc90f3a21f1e6",
-      "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-01-11b239b-independent-subagent-final-v2.md",
+      "evaluatedCommit": "2a25064e7b21ec52b9c250d371166adf804a4be7",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-01-2a25064-independent-subagent-final.md",
       "blockers": [
-        "F01-C08 foi FAIL na avaliação de 11b239b porque o estado não apontava para a avaliação atual nem demonstrava imutabilidade após commit; o estado agora foi reconciliado e precisa de nova avaliação após este commit.",
         "O avaliador independente usou Windows com containers Linux; host Linux/macOS não foi exercitado."
       ]
     },
