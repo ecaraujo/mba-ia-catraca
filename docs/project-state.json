@@ -1,7 +1,7 @@
 {
   "project": "catraca-mvp",
   "sourceBrief": "docs/enunciado.md",
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-01",
   "features": [
     {
       "id": "F01",
@@ -16,7 +16,7 @@
       "latestEvaluationResult": "FAIL",
       "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-11-30-8a8c557-independent-gitbash.md",
       "blockers": [
-        "F01-C07 continua FAIL: há PR real de F02, mas não foi encontrado PR dedicado de F03 para comprovar a entrega paralela da wave 1.",
+        "O histórico de branches, worktrees e commits comprova implementação paralela de F02/F03 (evidência no README); não há PR dedicado de F03, então a integração por PR exigida pelo enunciado original continua não atendida. A validação foi feita sem PRs conforme pedido do proprietário.",
         "F01-C08 continua FAIL no relatório mais recente; é necessária nova avaliação da imutabilidade após commit.",
         "Linux/macOS não foram testados no último relatório independente."
       ]

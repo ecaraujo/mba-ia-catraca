@@ -42,7 +42,7 @@ Chave local da API parceira: `catraca-partner-local-key` (`X-Api-Key`).
 - Contratos de avaliação: `docs/features/<feature>/acceptance-contract.md`.
 - Relatórios independentes: `docs/features/<feature>/reports/`. Os relatórios registram o commit que avaliaram e não devem ser alterados; correções geram um arquivo novo. Os resultados são específicos aos commits informados e não substituem a validação final na `main`.
 
-## Pull requests integrados
+## Pull requests integrados existentes
 
 - F02 — [PR #4](https://github.com/ecaraujo/mba-ia-catraca/pull/4).
 - F04 — [PR #2](https://github.com/ecaraujo/mba-ia-catraca/pull/2).
@@ -50,7 +50,16 @@ Chave local da API parceira: `catraca-partner-local-key` (`X-Api-Key`).
 - F06 — [PR #3](https://github.com/ecaraujo/mba-ia-catraca/pull/3).
 - F07 — [PR #5](https://github.com/ecaraujo/mba-ia-catraca/pull/5).
 
-F01 foi desenvolvida inicialmente na `main` e F03 não tem PR dedicado encontrado. Portanto, os links acima documentam PRs reais, mas **não comprovam a implementação paralela da wave 1** exigida pelo brief. Não use esta lista como evidência de sobreposição.
+## Evidência de desenvolvimento paralelo da Wave 1 (sem PR dedicado para F03)
+
+A validação do histórico Git local encontrou F02 e F03 em branches e worktrees separados, criados do mesmo commit `e57d3fe` em `2026-11-27T19:43:13-03:00` (reflog local). Ambas avançaram para o baseline compartilhado `7720af8` antes da implementação.
+
+- F02: commit de implementação [`0571d75`](https://github.com/ecaraujo/mba-ia-catraca/commit/0571d7542ebc9cc1005773adf06e37456aabd573), `2026-11-27T19:59:09-03:00`, parent `7720af8`.
+- F03: commit de implementação [`70faf93`](https://github.com/ecaraujo/mba-ia-catraca/commit/70faf93978eb72bae463785248a933f135148f3a), `2026-11-27T19:59:34-03:00`, parent `7720af8`.
+- Integração de F02 no worktree F03: commit [`78549b0`](https://github.com/ecaraujo/mba-ia-catraca/commit/78549b0fdf69b42d769f8460d276c30d00347205), `2026-11-27T20:00:15-03:00`, com os commits de F02 e F03 na ancestralidade.
+- Validação de integração F03: commit [`2f9ba94`](https://github.com/ecaraujo/mba-ia-catraca/commit/2f9ba94f8a6cec52105c08042fc9638d2e233a13), `2026-11-27T20:02:29-03:00`.
+
+Os dois commits de implementação são ramos irmãos do mesmo baseline; os worktrees existiram simultaneamente e a integração de F03 incorporou F02. Isso comprova atividade de implementação paralela sem usar PR como evidência. **Não comprova integração por PR**: não há PR dedicado de F03. O enunciado original exige que a wave paralela seja integrada por PRs; essa parte permanece explicitamente não atendida nesta validação sem PRs.
 
 ## Decisões técnicas
 

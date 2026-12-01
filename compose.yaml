@@ -108,6 +108,8 @@ services:
     env_file: .env
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.test
+      # Keep test workers isolated from the application worker when gates run alongside `up.sh`.
+      REDIS_URL: redis://redis:6379/1
     command:
       - /bin/sh
       - -lc
