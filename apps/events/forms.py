@@ -19,7 +19,9 @@ class EventForm(forms.ModelForm):
         model = Event
         fields = ("name", "starts_at", "location", "capacity", "price")
         widgets = {
-            "starts_at": forms.DateTimeInput(attrs={"type": "datetime-local"}),
+            "starts_at": forms.DateTimeInput(
+                attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"
+            ),
             "capacity": forms.NumberInput(attrs={"min": "1", "step": "1"}),
         }
 

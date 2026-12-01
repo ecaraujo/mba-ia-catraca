@@ -206,3 +206,39 @@ def test_management_url_is_scoped_to_owner(organizer):
     participant_client.force_login(participant)
     assert participant_client.get(f"/organizer/events/{event.pk}/").status_code == 403
     assert Client().get(f"/organizer/events/{event.pk}/").status_code == 302
+
+
+def test_management_form_preserves_start_time_when_editing(organizer):
+    event = Event.objects.create(
+        owner=organizer,
+        name="Editable event",
+        starts_at=timezone.now() + timedelta(days=10),
+        location="Venue",
+        capacity=2,
+        price_cents=10000,
+        status=Event.Status.PUBLISHED,
+    )
+    client = Client()
+    client.force_login(organizer)
+
+    response = client.get(f"/organizer/events/{event.pk}/")
+
+    starts_at_input = timezone.localtime(event.starts_at).strftime("%Y-%m-%dT%H:%M")
+    assert response.status_code == 200
+    assert f'value="{starts_at_input}"'.encode() in response.content
+
+    update_response = client.post(
+        f"/organizer/events/{event.pk}/",
+        {
+            "name": event.name,
+            "starts_at": starts_at_input,
+            "location": event.location,
+            "capacity": "3",
+            "price": "150.00",
+        },
+    )
+
+    event.refresh_from_db()
+    assert update_response.status_code == 302
+    assert event.capacity == 3
+    assert event.price_cents == 15000
