@@ -15,4 +15,4 @@
 
 - [x] 3.1 Implement dashboard aggregate query for exact R12 definitions and cents snapshot revenue; verify fixture for pending/confirmed/checked-in/declined/cancelled/refunded.
 - [x] 3.2 Include partner tickets through shared Ticket model and protect dashboard by owner; verify cross-channel totals and foreign organizer denial.
-- [ ] 3.3 Add end-to-end cancellation and panel tests/docs; verify full Fluxo do avaliador and `scripts/gates.sh` on main.
+- [x] 3.3 Add end-to-end cancellation and panel tests/docs; verify full Fluxo do avaliador and `scripts/gates.sh` on main.
