@@ -50,7 +50,7 @@ Chave local da API parceira: `catraca-partner-local-key` (`X-Api-Key`).
 - F06 — [PR #3](https://github.com/ecaraujo/mba-ia-catraca/pull/3).
 - F07 — [PR #5](https://github.com/ecaraujo/mba-ia-catraca/pull/5).
 
-## Evidência de desenvolvimento paralelo da Wave 1 (sem PR dedicado para F03)
+## Evidência complementar da Wave 1 (sem PR dedicado para F03)
 
 A validação do histórico Git local encontrou F02 e F03 em branches e worktrees separados, criados do mesmo commit `e57d3fe` em `2026-11-27T19:43:13-03:00` (reflog local). Ambas avançaram para o baseline compartilhado `7720af8` antes da implementação.
 
@@ -59,7 +59,16 @@ A validação do histórico Git local encontrou F02 e F03 em branches e worktree
 - Integração de F02 no worktree F03: commit [`78549b0`](https://github.com/ecaraujo/mba-ia-catraca/commit/78549b0fdf69b42d769f8460d276c30d00347205), `2026-11-27T20:00:15-03:00`, com os commits de F02 e F03 na ancestralidade.
 - Validação de integração F03: commit [`2f9ba94`](https://github.com/ecaraujo/mba-ia-catraca/commit/2f9ba94f8a6cec52105c08042fc9638d2e233a13), `2026-11-27T20:02:29-03:00`.
 
-Os dois commits de implementação são ramos irmãos do mesmo baseline; os worktrees existiram simultaneamente e a integração de F03 incorporou F02. Isso comprova atividade de implementação paralela sem usar PR como evidência. **Não comprova integração por PR**: não há PR dedicado de F03. O enunciado original exige que a wave paralela seja integrada por PRs; essa parte permanece explicitamente não atendida nesta validação sem PRs.
+Os dois commits de implementação são ramos irmãos do mesmo baseline; os worktrees existiram simultaneamente e a integração de F03 incorporou F02. Isso comprova atividade de implementação paralela na Wave 1, mas não integração por PR dessa wave, pois não há PR dedicado de F03. A evidência que atende ao critério de integração por PR está na Wave 3, abaixo.
+
+## Evidência de implementação paralela e integração por PR — Wave 3
+
+F05 e F06 pertencem à Wave 3 do PRD e foram integradas à `main` por PRs reais: [F05 — PR #1](https://github.com/ecaraujo/mba-ia-catraca/pull/1) e [F06 — PR #3](https://github.com/ecaraujo/mba-ia-catraca/pull/3). A lista pública de commits dos PRs demonstra a sobreposição exigida pelo enunciado:
+
+- F05, PR #1: primeiro commit [`2bf3de3`](https://github.com/ecaraujo/mba-ia-catraca/commit/2bf3de376bab95cea7240f865d994630e0b17111), em `2026-11-28T00:18:31Z`; último commit [`c0d2b31`](https://github.com/ecaraujo/mba-ia-catraca/commit/c0d2b31942876d5d0818935b8b6ce2c91559628f), em `2026-11-30T21:16:48Z`.
+- F06, PR #3: primeiro commit [`3bbfbc4`](https://github.com/ecaraujo/mba-ia-catraca/commit/3bbfbc4bf41a8882e118aa17ed34806932fd178a), em `2026-11-30T20:09:43Z`; último commit [`7899023`](https://github.com/ecaraujo/mba-ia-catraca/commit/78990230d3b7b17a578cb14d145294285c68927f), em `2026-11-30T21:14:50Z`.
+
+Logo, o primeiro commit de F05 antecede o último de F06, e o primeiro commit de F06 antecede o último de F05. Os PRs estão mergeados e visíveis no GitHub, atendendo à regra de paralelismo por PR para uma wave de pelo menos duas features.
 
 ## Decisões técnicas
 

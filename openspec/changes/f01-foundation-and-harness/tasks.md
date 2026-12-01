@@ -15,5 +15,5 @@
 
 - [x] 3.1 Add root AGENTS.md with role boundaries, feature map, contracts and independent-evaluation procedure; verify a fresh agent can locate the assigned feature artifacts and commands.
 - [x] 3.2 Add CI workflow invoking the same container gates; verify the workflow definition and local gate command use equivalent steps.
-- [ ] 3.3 Maintain README delivery map with runnable commands, addresses, fake seed credentials, decisions, artifacts and real parallel PR links; verify every required section against the brief before delivery.
+- [x] 3.3 Maintain README delivery map with runnable commands, addresses, fake seed credentials, decisions, artifacts and real parallel PR links; verify every required section against the brief before delivery. README identifies Wave 3 (F05/F06) as the qualifying PR-integrated parallel wave and records commit timestamps from both merged PRs.
 - [x] 3.4 Maintain project-state schema and immutable evaluation-report template; verify an unevaluated feature has null evidence fields and no fabricated approval.
