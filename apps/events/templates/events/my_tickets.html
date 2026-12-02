@@ -11,6 +11,8 @@
           <p>Código: {{ ticket.code }}</p>
         </article>
       {% empty %}<p>Você ainda não possui ingressos.</p>{% endfor %}
+      <p><a href="{% url 'events:storefront' %}">Voltar à vitrine</a></p>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Sair</button></form>
     </main>
   </body>
 </html>

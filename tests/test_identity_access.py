@@ -175,6 +175,12 @@ def test_playwright_registration_login_and_csrf_protected_logout(live_server):
         page.get_by_label("Senha").fill("A-strong-password-2026")
         page.get_by_role("button", name="Entrar").click()
         assert page.url == f"{live_server.url}/"
+        assert page.get_by_role("button", name="Sair").is_visible()
+
+        page.get_by_role("link", name="Meus ingressos").click()
+        assert page.get_by_role("button", name="Sair").is_visible()
+        page.get_by_role("button", name="Sair").click()
+        assert page.url.endswith(reverse("accounts:login"))
 
         page.goto(f"{live_server.url}{reverse('accounts:register')}")
         csrf_token = page.locator("input[name=csrfmiddlewaretoken]").input_value()

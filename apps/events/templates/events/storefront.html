@@ -23,6 +23,9 @@
       {% empty %}<p>Nenhum evento disponível.</p>{% endfor %}
       {% if messages %}{% for message in messages %}<p>{{ message }}</p>{% endfor %}{% endif %}
       {% if user.is_authenticated and user.role == "participant" %}<a href="{% url 'events:my_tickets' %}">Meus ingressos</a>{% endif %}
+      {% if user.is_authenticated and user.role == "participant" %}
+        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Sair</button></form>
+      {% endif %}
     </main>
   </body>
 </html>
