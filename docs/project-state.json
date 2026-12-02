@@ -24,16 +24,14 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f02-identity-access",
-      "branch": "fix/acceptance-ui-gaps",
-      "pullRequest": null,
+      "branch": "main",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/4",
       "evaluatedCommit": "433a11d88e6405187e27f43e45be961fbc391d76",
       "latestEvaluationResult": "PASS",
       "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-12-02-433a11d-independent.md",
-      "blockers": [
-        "Avaliação independente passou 8/8 no commit 433a11d; a integração desta rodada na main ainda está pendente."
-      ]
+      "blockers": []
     },
     {
       "id": "F03",
@@ -42,16 +40,14 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f03-event-management",
-      "branch": "fix/acceptance-ui-gaps",
+      "branch": "main",
       "pullRequest": null,
       "evaluatedCommit": "433a11d88e6405187e27f43e45be961fbc391d76",
       "latestEvaluationResult": "PASS",
       "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-02-433a11d-independent.md",
-      "blockers": [
-        "Avaliação independente passou 8/8 no commit 433a11d; a integração desta rodada na main ainda está pendente."
-      ]
+      "blockers": []
     },
     {
       "id": "F04",
@@ -119,14 +115,14 @@
       ],
       "status": "in_progress",
       "openSpecChangeId": "f07-cancellation-reporting",
-      "branch": "fix/acceptance-ui-gaps",
+      "branch": "main",
       "pullRequest": null,
-      "evaluatedCommit": "bcea4043cc64890b66820d3456fba604a6b495fd",
+      "evaluatedCommit": "755e4eba14f57b7bd7b583fe94f77da6f3024c76",
       "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-02-bcea404-independent.md",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-02-755e4eb-independent-final.md",
       "blockers": [
-        "F07-C10 não foi verificado na main: o commit avaliado está na branch local fix/acceptance-ui-gaps e ainda não foi integrado.",
-        "F07-C11 falhou: o relatório mais recente de F07 permanece FAIL e F02/F03 também têm avaliações FAIL; é necessária nova avaliação após corrigir C07/C04 e integrar as correções."
+        "F07-C11 permanece FAIL: no commit avaliado, o estado apontava para avaliação anterior FAIL; após esta rodada, o relatório independente consolidado também resulta FAIL por C11. É necessário esclarecer o critério autorreferente de C11 sem alterar o enunciado.",
+        "A rodada de correções está somente na main local; PR/integração remota das mudanças desta rodada ainda pendente."
       ]
     }
   ]
