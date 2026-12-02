@@ -1,23 +1,21 @@
 {
   "project": "catraca-mvp",
   "sourceBrief": "docs/enunciado.md",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "features": [
     {
       "id": "F01",
       "name": "Foundation and Harness",
       "wave": 0,
       "dependsOn": [],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f01-foundation-and-harness",
       "branch": "main",
       "pullRequest": null,
-      "evaluatedCommit": "2a25064e7b21ec52b9c250d371166adf804a4be7",
+      "evaluatedCommit": "bcea4043cc64890b66820d3456fba604a6b495fd",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-01-2a25064-independent-subagent-final.md",
-      "blockers": [
-        "O avaliador independente usou Windows com containers Linux; host Linux/macOS não foi exercitado."
-      ]
+      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-02-bcea404-independent.md",
+      "blockers": []
     },
     {
       "id": "F02",
@@ -26,14 +24,16 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "approved",
+      "status": "in_progress",
       "openSpecChangeId": "f02-identity-access",
-      "branch": "feature/f02-identity-access",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/4",
-      "evaluatedCommit": "11b239b810d52b7726204116d85fc90f3a21f1e6",
-      "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-12-01-11b239b-independent-subagent-final.md",
-      "blockers": []
+      "branch": "fix/acceptance-ui-gaps",
+      "pullRequest": null,
+      "evaluatedCommit": "bcea4043cc64890b66820d3456fba604a6b495fd",
+      "latestEvaluationResult": "FAIL",
+      "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-12-02-bcea404-independent.md",
+      "blockers": [
+        "F02-C07 requer evidência de privacidade pela URL/ID alterado; a avaliação atual confirmou apenas o filtro da consulta no serviço."
+      ]
     },
     {
       "id": "F03",
@@ -42,14 +42,16 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "approved",
+      "status": "in_progress",
       "openSpecChangeId": "f03-event-management",
-      "branch": "feature/f03-event-management",
+      "branch": "fix/acceptance-ui-gaps",
       "pullRequest": null,
-      "evaluatedCommit": "09129cfe69a825cb65a47ca57a956cf536518915",
-      "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-01-09129cf-independent-c08.md",
-      "blockers": []
+      "evaluatedCommit": "bcea4043cc64890b66820d3456fba604a6b495fd",
+      "latestEvaluationResult": "FAIL",
+      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-02-bcea404-independent.md",
+      "blockers": [
+        "F03-C04 requer teste com tickets pendentes/confirmados reais ocupando vagas; a evidência atual substitui a contagem por mock."
+      ]
     },
     {
       "id": "F04",
@@ -117,14 +119,14 @@
       ],
       "status": "in_progress",
       "openSpecChangeId": "f07-cancellation-reporting",
-      "branch": "feature/f07-cancellation-reporting",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/5",
-      "evaluatedCommit": "5ae9ec79f273fc3f40f095e3bbc644a0ee7c5e06",
+      "branch": "fix/acceptance-ui-gaps",
+      "pullRequest": null,
+      "evaluatedCommit": "bcea4043cc64890b66820d3456fba604a6b495fd",
       "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-01-5ae9ec7-independent-final.md",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-02-bcea404-independent.md",
       "blockers": [
-        "F07-C11 foi FAIL: no snapshot avaliado, a avaliação mais recente de F07 ainda era FAIL; o C11 exige PASS independente de cada item, coerência de state/report e imutabilidade após commit. C01–C10 e C12 passaram na nova avaliação.",
-        "F01-C01 permanece sem evidência no host Linux/macOS exigido pelo pré-requisito do contrato; a avaliação independente foi executada em Windows com containers Linux."
+        "F07-C10 não foi verificado na main: o commit avaliado está na branch local fix/acceptance-ui-gaps e ainda não foi integrado.",
+        "F07-C11 falhou: o relatório mais recente de F07 permanece FAIL e F02/F03 também têm avaliações FAIL; é necessária nova avaliação após corrigir C07/C04 e integrar as correções."
       ]
     }
   ]
