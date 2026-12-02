@@ -6,6 +6,7 @@ from apps.accounts.models import User
 from apps.events.forms import EventForm
 from apps.events.models import Event, event_identifier, sellable_events
 from apps.events.services import publish_event, update_event
+from apps.ticketing.models import Ticket
 from django.core.exceptions import ValidationError
 from django.test import Client
 from django.utils import timezone
@@ -128,7 +129,7 @@ def test_publish_and_edit_lifecycle(organizer):
     assert event.price_cents == 250
 
 
-def test_capacity_cannot_drop_below_occupied_tickets(organizer, monkeypatch):
+def test_capacity_cannot_drop_below_real_occupied_tickets(organizer):
     event = Event.objects.create(
         owner=organizer,
         name="Show",
@@ -137,7 +138,32 @@ def test_capacity_cannot_drop_below_occupied_tickets(organizer, monkeypatch):
         capacity=5,
         price_cents=100,
     )
-    monkeypatch.setattr("apps.events.services.occupied_ticket_count", lambda *_args, **_kwargs: 3)
+    Ticket.objects.create(
+        event=event,
+        buyer_email="pending@example.test",
+        price_cents=100,
+        status=Ticket.Status.PENDING,
+    )
+    Ticket.objects.create(
+        event=event,
+        buyer_email="confirmed@example.test",
+        price_cents=100,
+        status=Ticket.Status.CONFIRMED,
+    )
+    Ticket.objects.create(
+        event=event,
+        buyer_email="another-pending@example.test",
+        price_cents=100,
+        status=Ticket.Status.PENDING,
+    )
+    Ticket.objects.create(
+        event=event,
+        buyer_email="declined@example.test",
+        price_cents=100,
+        status=Ticket.Status.DECLINED,
+    )
+
+    assert event.available_seats == 2
     with pytest.raises(ValidationError):
         update_event(event_id=event.pk, values={"capacity": 2})
     event.refresh_from_db()
@@ -146,6 +172,7 @@ def test_capacity_cannot_drop_below_occupied_tickets(organizer, monkeypatch):
     update_event(event_id=event.pk, values={"capacity": 6})
     event.refresh_from_db()
     assert event.capacity == 6
+    assert event.available_seats == 3
 
 
 def test_cancelled_event_cannot_be_edited(organizer):

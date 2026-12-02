@@ -1,13 +1,17 @@
+from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
 from apps.accounts.authorization import organizer_owned, organizer_required, participant_owned
 from apps.accounts.models import User
+from apps.events.models import Event
+from apps.ticketing.models import Ticket
 from django.contrib.auth.models import AnonymousUser
 from django.core.exceptions import PermissionDenied
 from django.test import Client, RequestFactory
 from django.urls import reverse
+from django.utils import timezone
 from playwright.sync_api import sync_playwright
 
 
@@ -104,6 +108,54 @@ def test_registration_rejects_invalid_email_and_weak_password():
     assert "email" in response.context["form"].errors
     assert "password" in response.context["form"].errors
     assert not User.objects.exists()
+
+
+@pytest.mark.django_db
+def test_participant_ticket_list_ignores_another_participant_id():
+    owner = User.objects.create_user(
+        email="ticket-owner@example.test",
+        password="Valid-pass-98765",
+        name="Owner",
+        role=User.Role.ORGANIZER,
+    )
+    participant = User.objects.create_user(
+        email="ticket-owner-a@example.test", password="Valid-pass-98765", name="A"
+    )
+    other_participant = User.objects.create_user(
+        email="ticket-owner-b@example.test", password="Valid-pass-98765", name="B"
+    )
+    common_event = {
+        "owner": owner,
+        "starts_at": timezone.now() + timedelta(days=5),
+        "location": "Venue",
+        "capacity": 2,
+        "price_cents": 1000,
+        "status": Event.Status.PUBLISHED,
+    }
+    own_event = Event.objects.create(name="A private ticket event", **common_event)
+    other_event = Event.objects.create(name="B private ticket event", **common_event)
+    own_ticket = Ticket.objects.create(
+        event=own_event,
+        participant=participant,
+        buyer_email=participant.email,
+        price_cents=1000,
+    )
+    other_ticket = Ticket.objects.create(
+        event=other_event,
+        participant=other_participant,
+        buyer_email=other_participant.email,
+        price_cents=1000,
+    )
+    client = Client()
+    client.force_login(participant)
+
+    response = client.get(f"{reverse('events:my_tickets')}?participant_id={other_participant.pk}")
+
+    assert response.status_code == 200
+    assert own_event.name.encode() in response.content
+    assert own_ticket.code.encode() in response.content
+    assert other_event.name.encode() not in response.content
+    assert other_ticket.code.encode() not in response.content
 
 
 def test_organizer_required_redirects_anonymous_and_denies_participant():
