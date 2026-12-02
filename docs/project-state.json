@@ -28,11 +28,11 @@
       "openSpecChangeId": "f02-identity-access",
       "branch": "fix/acceptance-ui-gaps",
       "pullRequest": null,
-      "evaluatedCommit": "bcea4043cc64890b66820d3456fba604a6b495fd",
-      "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-12-02-bcea404-independent.md",
+      "evaluatedCommit": "433a11d88e6405187e27f43e45be961fbc391d76",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-12-02-433a11d-independent.md",
       "blockers": [
-        "F02-C07 requer evidência de privacidade pela URL/ID alterado; a avaliação atual confirmou apenas o filtro da consulta no serviço."
+        "Avaliação independente passou 8/8 no commit 433a11d; a integração desta rodada na main ainda está pendente."
       ]
     },
     {
@@ -46,11 +46,11 @@
       "openSpecChangeId": "f03-event-management",
       "branch": "fix/acceptance-ui-gaps",
       "pullRequest": null,
-      "evaluatedCommit": "bcea4043cc64890b66820d3456fba604a6b495fd",
-      "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-02-bcea404-independent.md",
+      "evaluatedCommit": "433a11d88e6405187e27f43e45be961fbc391d76",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-02-433a11d-independent.md",
       "blockers": [
-        "F03-C04 requer teste com tickets pendentes/confirmados reais ocupando vagas; a evidência atual substitui a contagem por mock."
+        "Avaliação independente passou 8/8 no commit 433a11d; a integração desta rodada na main ainda está pendente."
       ]
     },
     {
