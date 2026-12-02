@@ -1,6 +1,6 @@
 # F07 — Contrato de avaliação independente
 
-Status: avaliação independente do commit `09129cfe69a825cb65a47ca57a956cf536518915`: C01–C10 e C12 PASS; C11 FAIL pela coerência state/report observada no snapshot e sua circularidade. Ver relatório `reports/2026-12-01-09129cf-independent-flow-v3.md`.
+Status: avaliação independente do commit `5ae9ec79f273fc3f40f095e3bbc644a0ee7c5e06`: C01–C10 e C12 PASS; C11 FAIL, pois o relatório mais recente F07 ainda não PASS e falta evidência F01 em host Linux/macOS. Ver relatório `reports/2026-12-01-5ae9ec7-independent-final.md`.
 
 ## Pré-requisitos
 

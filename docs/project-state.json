@@ -8,7 +8,7 @@
       "name": "Foundation and Harness",
       "wave": 0,
       "dependsOn": [],
-      "status": "approved",
+      "status": "in_progress",
       "openSpecChangeId": "f01-foundation-and-harness",
       "branch": "main",
       "pullRequest": null,
@@ -119,12 +119,12 @@
       "openSpecChangeId": "f07-cancellation-reporting",
       "branch": "feature/f07-cancellation-reporting",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/5",
-      "evaluatedCommit": "09129cfe69a825cb65a47ca57a956cf536518915",
+      "evaluatedCommit": "5ae9ec79f273fc3f40f095e3bbc644a0ee7c5e06",
       "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-01-09129cf-independent-flow-v3.md",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-01-5ae9ec7-independent-final.md",
       "blockers": [
-        "F07-C11 foi FAIL: no snapshot avaliado, F07 ainda estava registrado como in_progress/FAIL e apontava para avaliação anterior; C01–C10 e C12 passaram. A circularidade de C11 impede que o relatório desta avaliação atual já esteja no estado observado.",
-        "Host Linux/macOS não foi exercitado na avaliação independente."
+        "F07-C11 foi FAIL: no snapshot avaliado, a avaliação mais recente de F07 ainda era FAIL; o C11 exige PASS independente de cada item, coerência de state/report e imutabilidade após commit. C01–C10 e C12 passaram na nova avaliação.",
+        "F01-C01 permanece sem evidência no host Linux/macOS exigido pelo pré-requisito do contrato; a avaliação independente foi executada em Windows com containers Linux."
       ]
     }
   ]
