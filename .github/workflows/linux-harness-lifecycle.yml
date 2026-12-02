@@ -1,0 +1,49 @@
+name: linux-harness-lifecycle
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise clean-clone lifecycle, seed, gates, restart and teardown
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .env.example .env
+          export COMPOSE_PROJECT_NAME="catraca-linux-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          export WEB_PORT=18791
+          trap 'bash scripts/down.sh' EXIT
+
+          bash scripts/up.sh
+          curl --fail --silent --show-error http://localhost:${WEB_PORT}/health/
+          docker compose exec -T web uv run python manage.py seed_local
+          docker compose exec -T web uv run python manage.py seed_local
+          bash scripts/gates.sh
+
+          bash scripts/down.sh
+          if curl --max-time 2 --silent http://localhost:${WEB_PORT}/health/; then
+            echo "Health endpoint still responds after down"
+            exit 1
+          fi
+          if [[ -n "$(docker compose ps --all --quiet)" ]]; then
+            echo "Project containers remain after down"
+            docker compose ps --all
+            exit 1
+          fi
+
+          bash scripts/up.sh
+          curl --fail --silent --show-error http://localhost:${WEB_PORT}/health/
+          bash scripts/down.sh
+          if [[ -n "$(docker compose ps --all --quiet)" ]]; then
+            echo "Project containers remain after second down"
+            docker compose ps --all
+            exit 1
+          fi
