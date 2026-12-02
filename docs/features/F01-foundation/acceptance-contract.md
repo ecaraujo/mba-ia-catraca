@@ -1,6 +1,6 @@
 # F01 — Contrato de avaliação independente
 
-Status: implementação em andamento; este documento define a verificação independente. Nenhum resultado de avaliação foi produzido.
+Status: o relatório independente `reports/2026-12-01-2a25064-independent-subagent-final.md` registrou C01–C08 PASS no commit `2a25064e7b21ec52b9c250d371166adf804a4be7`. A pré-condição deste contrato — clone limpo em host Linux/macOS — não foi atendida nessa avaliação Windows; F01 permanece `in_progress` até validação nesse ambiente.
 
 ## Pré-requisitos
 
