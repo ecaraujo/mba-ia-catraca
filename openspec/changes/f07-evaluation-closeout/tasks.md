@@ -8,8 +8,8 @@
 
 ## 2. Integrated acceptance flow
 
-- [ ] 2.1 Start a clean clone of the integrated candidate commit using the README commands and execute every evaluator step 1–18 with the default gateway timings; record exact UI/API observations, status transitions, dashboard values, timestamps and redacted evidence in a new report artifact.
-- [ ] 2.2 Re-run the two required PostgreSQL HTTP concurrency rounds and `scripts/gates.sh` on that same clean candidate; require 5×202 plus 25×409 `sold_out` in each round and preserve command output.
+- [x] 2.1 Start a clean clone of the candidate commit using the README commands and execute evaluator steps 1–18 with default gateway timings; record exact UI/API observations, status transitions, dashboard values, timestamps and redacted evidence in a new report artifact, including failed or pending criteria.
+- [x] 2.2 Re-run the two required PostgreSQL HTTP concurrency rounds and `scripts/gates.sh` on that same clean candidate; require 5×202 plus 25×409 `sold_out` in each round and preserve command output.
 
 ## 3. Independent F07 evaluation
 
