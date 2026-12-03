@@ -12,14 +12,11 @@
       "openSpecChangeId": "f01-foundation-and-harness",
       "branch": "fix/f07-evaluation-closeout-20261202",
       "pullRequest": null,
-      "evaluatedCommit": "17e19155d4dc932cc0a5108ab2e8af1f8ab9b231",
-      "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-03-17e1915-independent-corrected.md",
+      "evaluatedCommit": "6446c38ec6399b4c437f951b17082001ba7071e2",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-03-6446c38-independent.md",
       "blockers": [
-        "F01-C02 FAIL: o workflow repetiu a seed, mas não demonstrou autenticação nas três contas nem uso da chave local.",
-        "F01-C04 FAIL: não foi exercitada uma falha controlada para provar código de saída diferente de zero.",
-        "F01-C08 FAIL: a verificação de imutabilidade foi ignorada no push inicial sem commit anterior.",
-        "Avaliação independente F01: 5 PASS e 3 FAIL; obter evidência para C02, C04 e C08 e então realizar nova avaliação."
+        "Avaliação independente F01: PASS 8/8 no commit 6446c38. O relatório e o commit avaliado ainda não estão integrados à main; manter F01 em andamento até a integração via PR."
       ]
     },
     {
