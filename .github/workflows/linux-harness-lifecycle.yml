@@ -20,12 +20,50 @@ jobs:
           cp .env.example .env
           export COMPOSE_PROJECT_NAME="catraca-linux-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           export WEB_PORT=18791
-          trap 'bash scripts/down.sh' EXIT
+          probe="ci_failure_probe.py"
+          trap 'rm -f "$probe"; bash scripts/down.sh' EXIT
 
           bash scripts/up.sh
           curl --fail --silent --show-error http://localhost:${WEB_PORT}/health/
           docker compose exec -T web uv run python manage.py seed_local
           docker compose exec -T web uv run python manage.py seed_local
+
+          docker compose exec -T web uv run python manage.py shell -c '
+          import os
+          from django.contrib.auth import authenticate
+          from apps.partner_api.models import PartnerAPIKey
+
+          accounts = (
+              ("organizer A", "CATRACA_ORGANIZER_A"),
+              ("organizer B", "CATRACA_ORGANIZER_B"),
+              ("participant", "CATRACA_PARTICIPANT"),
+          )
+          for label, prefix in accounts:
+              user = authenticate(
+                  email=os.environ[f"{prefix}_EMAIL"],
+                  password=os.environ[f"{prefix}_PASSWORD"],
+              )
+              assert user is not None, f"Seed authentication failed for {label}"
+          raw_key = os.environ["CATRACA_PARTNER_API_KEY"]
+          assert PartnerAPIKey.objects.filter(
+              label="local-evaluator",
+              key_digest=PartnerAPIKey.digest(raw_key),
+              active=True,
+          ).exists(), "Active local partner key was not seeded"
+          print("Seed authentication and active partner key checks passed")
+          '
+
+          printf 'import os\n' > "$probe"
+          set +e
+          bash scripts/gates.sh
+          controlled_failure_exit=$?
+          set -e
+          rm -f "$probe"
+          if [[ "$controlled_failure_exit" -eq 0 ]]; then
+            echo "Controlled gate failure unexpectedly returned zero"
+            exit 1
+          fi
+          echo "CONTROLLED_GATE_EXIT=$controlled_failure_exit"
           bash scripts/gates.sh
 
           bash scripts/down.sh

@@ -3,8 +3,9 @@
 ## 1. Supported-host harness evidence
 
 - [x] 1.1 Add an Ubuntu CI lifecycle job that uses the public `up.sh`, verifies web health and seed, runs `gates.sh`, performs down/re-up and proves teardown; verify workflow syntax and local OpenSpec validation.
-- [x] 1.2 Run the lifecycle job on the candidate branch/PR and preserve its actual logs; confirm Docker services, migrations, seed, all gates, re-up, port release and zero remaining project containers. Evidence: [Ubuntu lifecycle run 46983907761](https://github.com/ecaraujo/mba-ia-catraca/actions/runs/46983907761) and [container gates run 46983907554](https://github.com/ecaraujo/mba-ia-catraca/actions/runs/46983907554); both completed successfully on commit `17e19155d4dc932cc0a5108ab2e8af1f8ab9b231`. Logs show Ubuntu 26.04, clean checkout, public `up.sh`, healthy db/redis/web/worker/beat, health `{"status":"ok"}`, idempotent seed, Ruff/formatted checks, 96 passing tests, down/re-up and cleanup. GitHub retains the job logs at those run links.
-- [ ] 1.3 Have an independent evaluator check F01-C01–C08 against the Linux runner and a clean clone, create a new F01 report, and update only F01's state from the observed result; verify report path and commit ancestry.
+- [x] 1.2 Run the lifecycle job on the candidate branch/PR and preserve its actual logs; confirm Docker services, migrations, seed, all gates, re-up, port release and zero remaining project containers. Evidence: [Ubuntu lifecycle run 46983907761](https://github.com/ecaraujo/mba-ia-catraca/actions/runs/46983907761) and [container gates run 46983907554](https://github.com/ecaraujo/mba-ia-catraca/actions/runs/46983907554) on `17e1915`, plus [Ubuntu lifecycle run 47113427396](https://github.com/ecaraujo/mba-ia-catraca/actions/runs/47113427396) and [container gates run 47113427421](https://github.com/ecaraujo/mba-ia-catraca/actions/runs/47113427421) on `63a52b3`; all completed successfully. The latter immutability check compared `17e1915…63a52b3` and printed `Evaluation reports are immutable in the checked commit range.` GitHub retains the job logs at those run links.
+- [x] 1.3 An independent evaluator checked F01-C01–C08 against the Linux runner and clean-clone workflow logs and created the corrected report `docs/features/F01-foundation/reports/2026-12-03-17e1915-independent-corrected.md` (the earlier draft is preserved and marked superseded). Result: 5 PASS, 3 FAIL (C02, C04, C08). Updated only F01's state to `in_progress` / `FAIL` with the observed blockers; verify report path and evaluated-commit ancestry after commit.
+- [ ] 1.4 Close F01 evidence gaps in the Ubuntu lifecycle workflow: verify seed account authentication and active local partner key (C02), force a controlled gates failure and confirm nonzero exit before rerunning valid gates (C04), and rerun report immutability on a commit range containing the new reports (C08). Then commission a fresh independent F01 evaluation and update F01 state only from that report.
 
 ## 2. Integrated acceptance flow
 
@@ -13,7 +14,7 @@
 
 ## 3. Independent F07 evaluation
 
-- [ ] 3.1 Confirm the pre-verdict C11 audit finds F01–F06 latest reports PASS, report paths valid and commits integrated; if any prerequisite fails, keep F07 open and hand off the specific blocker.
+- [x] 3.1 Perform the pre-verdict C11 audit against current `origin/main`. F02–F06 latest reports are PASS, paths exist in main, and evaluated commits are ancestors of main. F01's current `origin/main` state remains `in_progress` with the prior host blocker; the new independent evaluation on this candidate is FAIL (C02, C04, C08) and its corrected report is not integrated. C11 prerequisite therefore fails: keep F07 open and hand off the specific F01 evidence gaps; do not start F07 evaluation.
 - [ ] 3.2 Have a fresh independent evaluator run F07-C01–C12 against the integrated candidate and exact contract; create a new immutable report with evidence for every item, without editing implementation or state.
 
 ## 4. State and post-commit reconciliation

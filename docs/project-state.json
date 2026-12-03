@@ -8,14 +8,19 @@
       "name": "Foundation and Harness",
       "wave": 0,
       "dependsOn": [],
-      "status": "approved",
+      "status": "in_progress",
       "openSpecChangeId": "f01-foundation-and-harness",
-      "branch": "main",
+      "branch": "fix/f07-evaluation-closeout-20261202",
       "pullRequest": null,
-      "evaluatedCommit": "bcea4043cc64890b66820d3456fba604a6b495fd",
-      "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-02-bcea404-independent.md",
-      "blockers": []
+      "evaluatedCommit": "17e19155d4dc932cc0a5108ab2e8af1f8ab9b231",
+      "latestEvaluationResult": "FAIL",
+      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-03-17e1915-independent-corrected.md",
+      "blockers": [
+        "F01-C02 FAIL: o workflow repetiu a seed, mas não demonstrou autenticação nas três contas nem uso da chave local.",
+        "F01-C04 FAIL: não foi exercitada uma falha controlada para provar código de saída diferente de zero.",
+        "F01-C08 FAIL: a verificação de imutabilidade foi ignorada no push inicial sem commit anterior.",
+        "Avaliação independente F01: 5 PASS e 3 FAIL; obter evidência para C02, C04 e C08 e então realizar nova avaliação."
+      ]
     },
     {
       "id": "F02",
