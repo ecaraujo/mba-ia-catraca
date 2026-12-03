@@ -3,7 +3,7 @@
 ## 1. Supported-host harness evidence
 
 - [x] 1.1 Add an Ubuntu CI lifecycle job that uses the public `up.sh`, verifies web health and seed, runs `gates.sh`, performs down/re-up and proves teardown; verify workflow syntax and local OpenSpec validation.
-- [ ] 1.2 Run the lifecycle job on the candidate branch/PR and preserve its actual logs; confirm Docker services, migrations, seed, all gates, re-up, port release and zero remaining project containers.
+- [x] 1.2 Run the lifecycle job on the candidate branch/PR and preserve its actual logs; confirm Docker services, migrations, seed, all gates, re-up, port release and zero remaining project containers. Evidence: [Ubuntu lifecycle run 46983907761](https://github.com/ecaraujo/mba-ia-catraca/actions/runs/46983907761) and [container gates run 46983907554](https://github.com/ecaraujo/mba-ia-catraca/actions/runs/46983907554); both completed successfully on commit `17e19155d4dc932cc0a5108ab2e8af1f8ab9b231`. Logs show Ubuntu 26.04, clean checkout, public `up.sh`, healthy db/redis/web/worker/beat, health `{"status":"ok"}`, idempotent seed, Ruff/formatted checks, 96 passing tests, down/re-up and cleanup. GitHub retains the job logs at those run links.
 - [ ] 1.3 Have an independent evaluator check F01-C01–C08 against the Linux runner and a clean clone, create a new F01 report, and update only F01's state from the observed result; verify report path and commit ancestry.
 
 ## 2. Integrated acceptance flow
