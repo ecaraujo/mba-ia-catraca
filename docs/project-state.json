@@ -8,13 +8,13 @@
       "name": "Foundation and Harness",
       "wave": 0,
       "dependsOn": [],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f01-foundation-and-harness",
       "branch": "main",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/25",
-      "evaluatedCommit": "8c93803c8501e684d25663b0f7d7f6413f7ade72",
-      "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-04-8c93803-independent-linux.md",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/28",
+      "evaluatedCommit": "cb4d4850e31ffd0a78d64de2ab138670a4669f9b",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-04-cb4d485-independent-state-recheck.md",
       "blockers": []
     },
     {
