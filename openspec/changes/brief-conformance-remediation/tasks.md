@@ -31,8 +31,8 @@
 
 - [x] 6.1 Correct `$API` to the host root, add exact `$WEB`/`$API`/`$KEY` commands and account/organizer URLs; `scripts/up.sh` succeeded and the documented authenticated GET returned HTTP 200 in the Docker harness.
 - [x] 6.2 Add the delivery-rules checklist and explain stack rationale, PostgreSQL R07 lock/count/insert and evidence, asynchronous gateway/outbox/reconciliation/ETA/acks_late, evaluator isolation, Gunicorn's one-worker default, and local DEBUG/HTTPS coupling. Verified against Compose, settings, entrypoint, ticketing/payment code, architecture and AGENTS instructions.
-- [x] 6.3 Replaced the PR list with implementation and follow-up columns, identified Wave 3 PRs #1/#3 as parallel, and listed each feature's spec/design/tasks/contract/reports paths. Cross-checked the feature PRs with GitHub and `project-state.json`; added PR #15 for the current API/documentation correction.
-- [ ] 6.4 Clarify F04/F05/F06 report chronology through new later independent reports (never edit prior reports); verify each new report is unique, PASS, path-valid and committed after the older BLOCKED attempts.
+- [x] 6.3 Replaced the PR list with implementation and follow-up columns, identified Wave 3 PRs #1/#3 as parallel, and listed each feature's spec/design/tasks/contract/reports paths. Cross-checked GitHub and `project-state.json`; table includes evaluation PRs #16–#21 and distinguishes the F05 FAIL report from its pending re-evaluation.
+- [ ] 6.4 Clarify F04/F05/F06 report chronology through new later independent reports (never edit prior reports); F04/F06 current reports are unique PASS and integrated (#21/#19). F05's initial FAIL remains preserved by #20; its fresh follow-up report is in progress.
 
 ## 7. Integrated automated verification
 
@@ -41,14 +41,14 @@
 
 ## 8. Independent feature evaluations
 
-- [ ] 8.1 Have a fresh independent evaluator assess F01 against its updated contract on the integrated commit and create a new immutable PASS report; verify report metadata, per-item evidence, path and commit ancestry.
-- [ ] 8.2 Have fresh independent evaluators assess F02 and F03 against their updated contracts and create new immutable PASS reports; verify report metadata, per-item evidence, paths and commit ancestry.
-- [ ] 8.3 Have fresh independent evaluators assess F04, F05, and F06 against their updated contracts and create new immutable PASS reports; verify per-item evidence, including F04 R07 on real PostgreSQL, F05 standard timing, and F06 exact routes and validation order.
+- [x] 8.1 Fresh independent evaluator assessed F01 on `160925c4046bd068eebb79068b860b7ecd56283f`; new PASS 8/8 report is integrated by PR #17. Report metadata/path and evaluated-commit ancestry verified.
+- [x] 8.2 Fresh independent evaluators assessed F02/F03 on `160925c4046bd068eebb79068b860b7ecd56283f`; new PASS reports (8/8 each) are integrated by PRs #18/#16. Report metadata/paths and evaluated-commit ancestry verified.
+- [ ] 8.3 F04 and F06 have new independent PASS reports integrated by #21/#19, including two PostgreSQL R07 rounds and all API routes/validation order. F05's first report (#20) is FAIL due to incomplete evidence; a fresh evaluator is repeating C01/C04–C09 before a later immutable report.
 - [ ] 8.4 Have a fresh independent evaluator assess F07 against its contract and the updated README/PR traceability, then create a new immutable PASS report; verify C10 clean-clone flow and C12 PR chronology evidence.
 
 ## 9. Project state and post-commit reconciliation
 
-- [ ] 9.1 After every new evaluation report is merged, update all seven state pointers to the newest reports and set features to `completed` only if each latest report is PASS; verify each report exists, each evaluated commit is an ancestor of main, and the state schema/gates pass.
+- [ ] 9.1 State now points to the newest integrated reports; F01–F04/F06 are `approved`, while F05/F07 remain `in_progress`. Final reconciliation and `completed` status wait for F05 PASS, F07 evaluation/C11, clean-clone flow, and post-commit gates.
 - [ ] 9.2 Perform a separate read-only post-commit C11 reconciliation of all seven completed features, report chronology/immutability, state coherence, and PR integration; store evidence outside `reports/`, then verify the evidence file exists in main.
 
 ## 10. Final evaluator flow

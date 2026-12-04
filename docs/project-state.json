@@ -8,13 +8,13 @@
       "name": "Foundation and Harness",
       "wave": 0,
       "dependsOn": [],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f01-foundation-and-harness",
       "branch": "main",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/7",
-      "evaluatedCommit": "6446c38ec6399b4c437f951b17082001ba7071e2",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/17",
+      "evaluatedCommit": "160925c4046bd068eebb79068b860b7ecd56283f",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-03-6446c38-independent.md",
+      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-04-160925c-independent.md",
       "blockers": []
     },
     {
@@ -24,13 +24,13 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f02-identity-access",
       "branch": "main",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/4",
-      "evaluatedCommit": "433a11d88e6405187e27f43e45be961fbc391d76",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/18",
+      "evaluatedCommit": "160925c4046bd068eebb79068b860b7ecd56283f",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-12-02-433a11d-independent.md",
+      "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-12-04-160925c-independent.md",
       "blockers": []
     },
     {
@@ -40,13 +40,13 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f03-event-management",
       "branch": "main",
-      "pullRequest": null,
-      "evaluatedCommit": "433a11d88e6405187e27f43e45be961fbc391d76",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/16",
+      "evaluatedCommit": "160925c4046bd068eebb79068b860b7ecd56283f",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-02-433a11d-independent.md",
+      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-04-160925c-independent.md",
       "blockers": []
     },
     {
@@ -58,13 +58,13 @@
         "F02",
         "F03"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f04-ticketing-check-in",
-      "branch": "feature/f04-ticketing-check-in",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/2",
-      "evaluatedCommit": "11b239b810d52b7726204116d85fc90f3a21f1e6",
+      "branch": "main",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/21",
+      "evaluatedCommit": "160925c4046bd068eebb79068b860b7ecd56283f",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F04-ticketing-check-in/reports/2026-12-01-11b239b-independent-subagent-final.md",
+      "latestEvaluationReport": "docs/features/F04-ticketing-check-in/reports/2026-12-04-160925c-independent.md",
       "blockers": []
     },
     {
@@ -77,11 +77,11 @@
       ],
       "status": "in_progress",
       "openSpecChangeId": "f05-payment-processing",
-      "branch": "feature/f05-payment-processing",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/1",
-      "evaluatedCommit": "11b239b810d52b7726204116d85fc90f3a21f1e6",
-      "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F05-payment-processing/reports/2026-12-01-11b239b-independent-subagent-final.md",
+      "branch": "main",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/20",
+      "evaluatedCommit": "160925c4046bd068eebb79068b860b7ecd56283f",
+      "latestEvaluationResult": "FAIL",
+      "latestEvaluationReport": "docs/features/F05-payment-processing/reports/2026-12-04-160925c-independent.md",
       "blockers": []
     },
     {
@@ -93,13 +93,13 @@
         "F03",
         "F04"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f06-partner-api",
-      "branch": "feature/f06-partner-api",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/3",
-      "evaluatedCommit": "11b239b810d52b7726204116d85fc90f3a21f1e6",
+      "branch": "main",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/19",
+      "evaluatedCommit": "160925c4046bd068eebb79068b860b7ecd56283f",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F06-partner-api/reports/2026-12-01-11b239b-independent-subagent-final.md",
+      "latestEvaluationReport": "docs/features/F06-partner-api/reports/2026-12-04-160925c-independent.md",
       "blockers": []
     },
     {
