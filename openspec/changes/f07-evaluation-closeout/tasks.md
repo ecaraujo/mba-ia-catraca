@@ -20,4 +20,4 @@
 ## 4. State and post-commit reconciliation
 
 - [x] 4.1 After integrating the F07 report, updated `docs/project-state.json` to the latest PASS report/commit for F07 and its merged PR #9. F07 is `approved` because the independent report is PASS 12/12 and PR plus post-merge gates passed; F01–F06 latest report/state pointers are also current.
-- [ ] 4.2 Run a separate read-only C11 reconciliation after the report and state commits; verify F01–F07 latest reports, passing verdicts, paths, ancestry to `main`, report immutability gate and state coherence, then preserve reconciliation evidence separately.
+- [x] 4.2 Run a separate read-only C11 reconciliation after the report and state commits; verify F01–F07 latest reports, passing verdicts, paths, ancestry to `main`, report immutability gate and state coherence, then preserve reconciliation evidence separately. Evidence: `docs/features/F07-cancellation-reporting/reconciliation/2026-12-04-postcommit-c11.md`; read-only audit on `79e97b2309304f2bd2e7c1a0bcc8a31a57835cf0`, after F07 report PR #9 and state PR #10 were integrated.
