@@ -1,5 +1,5 @@
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
 from time import monotonic
 
 import pytest
@@ -83,7 +83,7 @@ def test_event_list_has_exact_fields_and_shared_sellable_availability(partner_da
     assert item == {
         "id": published.pk,
         "name": "Published",
-        "startsAt": published.starts_at.isoformat(),
+        "startsAt": timezone.localtime(published.starts_at).isoformat(),
         "priceCents": 10025,
         "availableSeats": 1,
     }
@@ -98,7 +98,7 @@ def test_event_list_has_exact_fields_and_shared_sellable_availability(partner_da
         {"buyerEmail": "not-an-email", "cardNumber": "4000000000000001"},
         {"buyerEmail": "a@example.test", "cardNumber": "123"},
         {"buyerEmail": "a@example.test", "cardNumber": "４００００００００００００００１"},
-        {"buyerEmail": "a@example.test", "cardNumber": "4000000000000001", "extra": True},
+        {"extra": True},
         ["a@example.test", "4000000000000001"],
     ],
 )
@@ -179,6 +179,49 @@ def test_purchase_uses_shared_pending_ticket_inventory_and_payment_outbox(partne
     assert ticket.payment_attempt.card_final == "0001"
     listing = client.get(f"{API_ROOT}/events", **auth()).json()
     assert listing[0]["availableSeats"] == 1
+
+
+def test_purchase_ignores_extra_fields_but_requires_both_contract_fields(partner_data):
+    client, make_event = partner_data
+    event = make_event()
+
+    response = client.post(
+        f"{API_ROOT}/events/{event.pk}/purchases",
+        data=json.dumps(
+            {
+                "buyerEmail": "Buyer@example.test",
+                "cardNumber": "4000000000000001",
+                "ignored": "value",
+            }
+        ),
+        content_type="application/json",
+        **auth(),
+    )
+
+    assert response.status_code == 202
+    assert response.json()["status"] == "pending"
+
+    missing_required = client.post(
+        f"{API_ROOT}/events/{event.pk}/purchases",
+        data=json.dumps({"buyerEmail": "buyer@example.test", "ignored": True}),
+        content_type="application/json",
+        **auth(),
+    )
+    assert missing_required.status_code == 422
+    assert missing_required.json() == {"error": "invalid_request"}
+
+
+def test_event_starts_at_uses_current_timezone_offset_and_preserves_instant(partner_data):
+    client, make_event = partner_data
+    event = make_event()
+
+    with timezone.override("America/Sao_Paulo"):
+        response = client.get(f"{API_ROOT}/events", **auth())
+
+    item = response.json()[0]
+    starts_at = datetime.fromisoformat(item["startsAt"])
+    assert starts_at.utcoffset().total_seconds() == -3 * 60 * 60
+    assert starts_at == event.starts_at
 
 
 def test_ticket_lookup_includes_web_and_partner_tickets_with_independent_checkin(partner_data):

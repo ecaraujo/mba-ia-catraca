@@ -16,9 +16,22 @@ Para worktrees simultâneos, cada caminho recebe por padrão um nome Compose iso
 
 ## Endereços
 
-- Web: `http://localhost:8000` (ou a porta configurada por `WEB_PORT`).
-- API parceira F06: `http://localhost:8000/api/partner` (`GET /events`, `POST /events/{eventId}/purchases`, `GET /tickets/{ticketId}`); contrato e exemplos fixos estão em `docs/enunciado.md` e `docs/architecture/contracts.md`.
+- Vitrine: `http://localhost:8000/` (ou a porta configurada por `WEB_PORT`).
+- Entrar: `http://localhost:8000/accounts/login/`.
+- Criar conta de participante: `http://localhost:8000/accounts/register/`.
+- Gestão do organizador: `http://localhost:8000/organizer/events/`.
 - Health: `http://localhost:8000/health/`.
+
+A raiz `$API` é o host da aplicação; os caminhos de cada rota são acrescentados a ela. Os comandos abaixo usam a chave fictícia local da seed:
+
+```sh
+WEB=http://localhost:8000
+API=http://localhost:8000
+KEY=catraca-partner-local-key
+curl --fail-with-body -i -H "X-Api-Key: $KEY" "$API/api/partner/events"
+```
+
+Listagem: `GET $API/api/partner/events`; compra: `POST $API/api/partner/events/{eventId}/purchases`; consulta: `GET $API/api/partner/tickets/{ticketId}`. Status, campos, erros e exemplos obrigatórios estão em `docs/enunciado.md` e `docs/architecture/contracts.md`. Para testar a chamada autenticada, execute `bash scripts/up.sh` antes; ela deve retornar HTTP 200.
 
 ## Credenciais locais da seed
 
@@ -38,17 +51,33 @@ Chave local da API parceira: `catraca-partner-local-key` (`X-Api-Key`).
 - PRD: `docs/PRD.md`; rastreabilidade: `docs/traceability.md`.
 - Contratos compartilhados: `docs/architecture/contracts.md`; arquitetura/ADRs/diagramas: `docs/architecture/`.
 - Estado: `docs/project-state.json` (schema: `docs/project-state.schema.json`); instruções de agentes: `AGENTS.md`.
-- Features: `openspec/changes/<change-id>/` contém proposal, design, spec e plano `tasks.md`.
-- Contratos de avaliação: `docs/features/<feature>/acceptance-contract.md`.
-- Relatórios independentes: `docs/features/<feature>/reports/`. Os relatórios registram o commit que avaliaram e não devem ser alterados; correções geram um arquivo novo. Os resultados são específicos aos commits informados e não substituem a validação final na `main`.
+- Features (cada diretório contém `proposal.md`, `design.md`, `specs/` e `tasks.md`):
 
-## Pull requests integrados existentes
+| Feature | OpenSpec change | Contrato independente | Relatórios |
+|---|---|---|---|
+| F01 — Foundation and Harness | `openspec/changes/f01-foundation-and-harness/` | `docs/features/F01-foundation/acceptance-contract.md` | `docs/features/F01-foundation/reports/` |
+| F02 — Identity and Access | `openspec/changes/f02-identity-access/` | `docs/features/F02-identity-access/acceptance-contract.md` | `docs/features/F02-identity-access/reports/` |
+| F03 — Event Management | `openspec/changes/f03-event-management/` | `docs/features/F03-event-management/acceptance-contract.md` | `docs/features/F03-event-management/reports/` |
+| F04 — Ticketing and Check-in | `openspec/changes/f04-ticketing-check-in/` | `docs/features/F04-ticketing-check-in/acceptance-contract.md` | `docs/features/F04-ticketing-check-in/reports/` |
+| F05 — Payment Processing | `openspec/changes/f05-payment-processing/` | `docs/features/F05-payment-processing/acceptance-contract.md` | `docs/features/F05-payment-processing/reports/` |
+| F06 — Partner API | `openspec/changes/f06-partner-api/` | `docs/features/F06-partner-api/acceptance-contract.md` | `docs/features/F06-partner-api/reports/` |
+| F07 — Cancellation and Reporting | `openspec/changes/f07-cancellation-reporting/` | `docs/features/F07-cancellation-reporting/acceptance-contract.md` | `docs/features/F07-cancellation-reporting/reports/` |
 
-- F02 — [PR #4](https://github.com/ecaraujo/mba-ia-catraca/pull/4).
-- F04 — [PR #2](https://github.com/ecaraujo/mba-ia-catraca/pull/2).
-- F05 — [PR #1](https://github.com/ecaraujo/mba-ia-catraca/pull/1).
-- F06 — [PR #3](https://github.com/ecaraujo/mba-ia-catraca/pull/3).
-- F07 — [PR #5](https://github.com/ecaraujo/mba-ia-catraca/pull/5).
+Os relatórios registram o commit avaliado e não devem ser alterados; correções geram um arquivo novo. Os resultados são específicos aos commits informados e não substituem a validação final na `main`.
+
+## Pull requests e evidência de integração
+
+| Feature | PR de implementação | Correções / avaliação / integração |
+|---|---|---|
+| F01 | — (sem PR exclusivo; base/harness e closeout foram ajustados em PRs compartilhados) | [#6 estado do projeto](https://github.com/ecaraujo/mba-ia-catraca/pull/6), [#7 closeout e correções F07](https://github.com/ecaraujo/mba-ia-catraca/pull/7), [#8 estado F01](https://github.com/ecaraujo/mba-ia-catraca/pull/8), [#12 plano OpenSpec de conformidade](https://github.com/ecaraujo/mba-ia-catraca/pull/12) |
+| F02 | [#4](https://github.com/ecaraujo/mba-ia-catraca/pull/4) | [#13 navegação e redirecionamento por papel](https://github.com/ecaraujo/mba-ia-catraca/pull/13) |
+| F03 | — (sem PR dedicado na Wave 1) | [#13 navegação e feedback de edição](https://github.com/ecaraujo/mba-ia-catraca/pull/13) |
+| F04 | [#2](https://github.com/ecaraujo/mba-ia-catraca/pull/2) | [#14 inventário e normalização do check-in](https://github.com/ecaraujo/mba-ia-catraca/pull/14) |
+| F05 | [#1](https://github.com/ecaraujo/mba-ia-catraca/pull/1) | — |
+| F06 | [#3](https://github.com/ecaraujo/mba-ia-catraca/pull/3) | [#15 compatibilidade da API e rastreabilidade cross-feature](https://github.com/ecaraujo/mba-ia-catraca/pull/15) |
+| F07 | [#5](https://github.com/ecaraujo/mba-ia-catraca/pull/5) | [#7 correções/closeout](https://github.com/ecaraujo/mba-ia-catraca/pull/7), [#9 relatório de avaliação](https://github.com/ecaraujo/mba-ia-catraca/pull/9), [#10 estado](https://github.com/ecaraujo/mba-ia-catraca/pull/10), [#11 reconciliação C11](https://github.com/ecaraujo/mba-ia-catraca/pull/11) |
+
+Os PRs [#1 F05](https://github.com/ecaraujo/mba-ia-catraca/pull/1) e [#3 F06](https://github.com/ecaraujo/mba-ia-catraca/pull/3) foram a Wave 3 paralela. Os primeiros commits de ambos antecedem os últimos commits do outro: F05 `2bf3de3` (2026-11-28 00:18:31Z) a `c0d2b31` (2026-11-30 21:16:48Z); F06 `3bbfbc4` (2026-11-30 20:09:43Z) a `7899023` (2026-11-30 21:14:50Z). O PR #15 é uma correção posterior e não altera essa evidência histórica. Verifique os detalhes no histórico vinculado de cada PR.
 
 ## Evidência complementar da Wave 1 (sem PR dedicado para F03)
 
@@ -59,19 +88,25 @@ A validação do histórico Git local encontrou F02 e F03 em branches e worktree
 - Integração de F02 no worktree F03: commit [`78549b0`](https://github.com/ecaraujo/mba-ia-catraca/commit/78549b0fdf69b42d769f8460d276c30d00347205), `2026-11-27T20:00:15-03:00`, com os commits de F02 e F03 na ancestralidade.
 - Validação de integração F03: commit [`2f9ba94`](https://github.com/ecaraujo/mba-ia-catraca/commit/2f9ba94f8a6cec52105c08042fc9638d2e233a13), `2026-11-27T20:02:29-03:00`.
 
-Os dois commits de implementação são ramos irmãos do mesmo baseline; os worktrees existiram simultaneamente e a integração de F03 incorporou F02. Isso comprova atividade de implementação paralela na Wave 1, mas não integração por PR dessa wave, pois não há PR dedicado de F03. A evidência que atende ao critério de integração por PR está na Wave 3, abaixo.
-
-## Evidência de implementação paralela e integração por PR — Wave 3
-
-F05 e F06 pertencem à Wave 3 do PRD e foram integradas à `main` por PRs reais: [F05 — PR #1](https://github.com/ecaraujo/mba-ia-catraca/pull/1) e [F06 — PR #3](https://github.com/ecaraujo/mba-ia-catraca/pull/3). A lista pública de commits dos PRs demonstra a sobreposição exigida pelo enunciado:
-
-- F05, PR #1: primeiro commit [`2bf3de3`](https://github.com/ecaraujo/mba-ia-catraca/commit/2bf3de376bab95cea7240f865d994630e0b17111), em `2026-11-28T00:18:31Z`; último commit [`c0d2b31`](https://github.com/ecaraujo/mba-ia-catraca/commit/c0d2b31942876d5d0818935b8b6ce2c91559628f), em `2026-11-30T21:16:48Z`.
-- F06, PR #3: primeiro commit [`3bbfbc4`](https://github.com/ecaraujo/mba-ia-catraca/commit/3bbfbc4bf41a8882e118aa17ed34806932fd178a), em `2026-11-30T20:09:43Z`; último commit [`7899023`](https://github.com/ecaraujo/mba-ia-catraca/commit/78990230d3b7b17a578cb14d145294285c68927f), em `2026-11-30T21:14:50Z`.
-
-Logo, o primeiro commit de F05 antecede o último de F06, e o primeiro commit de F06 antecede o último de F05. Os PRs estão mergeados e visíveis no GitHub, atendendo à regra de paralelismo por PR para uma wave de pelo menos duas features.
+Os dois commits de implementação são ramos irmãos do mesmo baseline; os worktrees existiram simultaneamente e a integração de F03 incorporou F02. Isso comprova atividade de implementação paralela na Wave 1, mas não integração por PR dessa wave, pois não há PR dedicado de F03. A evidência que atende ao critério de integração por PR está na tabela da Wave 3 acima.
 
 ## Decisões técnicas
 
-Stack aprovada: Python 3.13, Django 5.2 LTS, Django REST Framework, Django Templates/Bootstrap, PostgreSQL, Celery/Redis, Gunicorn, pytest, Playwright e Ruff. Versões Python estão travadas em `pyproject.toml`/`uv.lock`; imagens Docker são versionadas em `compose.yaml`/`Dockerfile`.
+## Regras de entrega e decisões
 
-Decisões e limites estão em `docs/architecture/contracts.md`, `docs/architecture/adr/` e `AGENTS.md`. R07 usa PostgreSQL e bloqueio transacional do evento; pagamentos simulados assíncronos usam Celery/Redis e registros persistidos para recuperação; avaliações são feitas por avaliador independente e geram relatórios novos. Consulte `docs/features/<feature>/integration.md` para os detalhes específicos de cada feature.
+- [x] Sem deploy remoto, gateway real, app mobile, e-mail ou notificações.
+- [x] Sem cartão real; PAN não é persistido nem incluído em logs ou relatórios.
+- [x] Dinheiro é inteiro em centavos; PostgreSQL real comprova concorrência.
+- [x] Autorização no backend, negação por padrão e escopo por proprietário.
+- [x] Mudança de feature passa pelo OpenSpec, branch e PR; tarefas só são concluídas após implementação/verificação.
+- [x] Avaliador independente usa contexto novo; relatórios são evidência imutável, correções geram relatório novo.
+
+O monólito Django e PostgreSQL mantêm regras web/API e invariantes transacionais em um único domínio, reduzindo duplicação e permitindo que o banco serialize vendas concorrentes. PostgreSQL real é obrigatório porque SQLite, mocks e locks locais não provam R07. A compra bloqueia a linha do evento com `select_for_update`, conta tickets pending e confirmed e cria o ticket pending e a tentativa/outbox na mesma transação; a suíte repete 30 solicitações concorrentes contra capacidade 5 e espera exatamente 5 HTTP 202 e 25 HTTP 409.
+
+O gateway é simulado e assíncrono para a compra responder antes do resultado e para manter o SLA do brief: F05 usa Celery/Redis e tentativa/outbox persistida no PostgreSQL; `on_commit` inicia o dispatch com ETA persistido, reconciliação periódica recupera pendências, `acks_late` permite redelivery e a transição condicional/idempotente impede efeitos repetidos ou resposta tardia após cancelamento. Os atrasos padrão não são reduzidos fora de testes isolados.
+
+O avaliador independente não implementa nem corrige a feature que avalia. Avalia o commit integrado e registra ação, esperado, resultado e evidência por item em arquivo novo; CI rejeita modificação/remoção de relatórios anteriores. O fluxo F07 tem auditoria C11 pré e pós-relatório para evitar autorreferência.
+
+O Compose inicia Gunicorn com um worker para manter comportamento simples e determinístico no MVP. Em `config/settings/base.py`, `DEBUG=false` habilita redirecionamento HTTPS e cookies seguros; o Compose local ativa `DEBUG` para servir HTTP em localhost. Não altere workers, tempos do gateway ou a configuração de segurança para satisfazer testes.
+
+Consulte `docs/architecture/contracts.md`, `docs/architecture/adr/`, `docs/architecture/architecture.md`, `AGENTS.md` e os `integration.md` por feature para os contratos e a justificativa detalhada.

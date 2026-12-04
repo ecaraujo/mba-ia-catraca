@@ -34,6 +34,9 @@ Fonte: `docs/enunciado.md`; critérios completos e fora de escopo em [`PRD.md`](
 | F04→F07 | PRD-X10 | F07-C03 |
 | F05→F07 | PRD-X11 | F05-C09, F07-C04 |
 | F06→F07 | PRD-X12 | F06-C09, F07-C08 |
+| F01→F05 | PRD-X13 | F01-C01/C03; F05-C02/C03 |
+| F01→F06 | PRD-X14 | F01-C01/C02; F06-C01/C02/C03/C08 |
+| F01→F07 | PRD-X15 | F01-C01/C03; F07-C10 |
 
 ## Fluxo do avaliador — cobertura 1–18
 

@@ -18,26 +18,26 @@
 
 ## 4. Partner API compatibility (F06)
 
-- [ ] 4.1 Accept valid required purchase fields alongside ignored extra JSON fields without changing authorization/validation order; add valid-extra and missing-required-field-plus-extra tests for exact HTTP status/body.
-- [ ] 4.2 Serialize `startsAt` with the configured timezone offset while preserving the same instant and response shape; add an offset/instant test and run the F06 Docker tests.
-- [ ] 4.3 Update the F06 acceptance contract to cover extra fields and configured-offset timestamps; verify the contract mapping.
+- [x] 4.1 Accept valid required purchase fields alongside ignored extra JSON fields without changing authorization/validation order; tests prove valid extras return 202 and missing required fields plus extras return exact 422 JSON. F06 Docker tests: 22 passed.
+- [x] 4.2 Serialize `startsAt` with the active configured timezone offset while preserving the same instant and response shape; offset/instant test passes. F06 Docker tests: 22 passed.
+- [x] 4.3 Update the F06 acceptance contract to cover extra fields and configured-offset timestamps; C02/C03/C04 now express these behaviors and map to PRD API criteria. F06 Docker tests: 22 passed.
 
 ## 5. Cross-feature traceability (architect/spec writer)
 
-- [ ] 5.1 Add PRD-X13 F01→F05, PRD-X14 F01→F06, and PRD-X15 F01→F07 using the behaviors stated in the existing reports; map them to F05-C02/C03, F06-C01, and F07-C10 respectively, then verify every dependency edge and cross criterion is represented in `docs/traceability.md` and a contract.
-- [ ] 5.2 Add the same cross-criterion references to the existing F05/F06/F07 contract rows and confirm the linked report evidence actually proves them; if evidence is insufficient, create a new verification item and leave the affected feature open for independent re-evaluation.
+- [x] 5.1 Added PRD-X13 F01→F05, PRD-X14 F01→F06, and PRD-X15 F01→F07 and mapped them in `docs/traceability.md`; all 15 dependency edges now have cross-feature coverage in a feature contract.
+- [x] 5.2 Added the cross-criterion references to F05-C02/C03, F06-C01, and F07-C10. Read the linked F01/F05/F06/F07 reports: their real Docker/seed, worker/Redis timing, authenticated API, and clean-clone lifecycle evidence supports these behaviors. New full contract evaluations remain required in section 8.
 
 ## 6. README and historical report clarity
 
-- [ ] 6.1 Correct `$API` to the host root, add exact `$WEB`/`$API`/`$KEY` commands and account/organizer URLs, and verify the documented authenticated API command returns 200 in the Docker harness.
-- [ ] 6.2 Add the delivery-rules checklist; explain stack rationale, PostgreSQL R07 locking and evidence, asynchronous gateway/outbox, evaluator isolation, single Gunicorn worker, and local DEBUG/HTTPS coupling; verify each statement against current code/configuration.
-- [ ] 6.3 Replace the PR list with a table separating implementation PRs from correction/evaluation PRs and identify Wave 3 #1/#3 as parallel; list each feature's actual spec, design, tasks, contract, and reports path, then compare it with GitHub and `project-state.json`.
+- [x] 6.1 Correct `$API` to the host root, add exact `$WEB`/`$API`/`$KEY` commands and account/organizer URLs; `scripts/up.sh` succeeded and the documented authenticated GET returned HTTP 200 in the Docker harness.
+- [x] 6.2 Add the delivery-rules checklist and explain stack rationale, PostgreSQL R07 lock/count/insert and evidence, asynchronous gateway/outbox/reconciliation/ETA/acks_late, evaluator isolation, Gunicorn's one-worker default, and local DEBUG/HTTPS coupling. Verified against Compose, settings, entrypoint, ticketing/payment code, architecture and AGENTS instructions.
+- [x] 6.3 Replaced the PR list with implementation and follow-up columns, identified Wave 3 PRs #1/#3 as parallel, and listed each feature's spec/design/tasks/contract/reports paths. Cross-checked the feature PRs with GitHub and `project-state.json`; added PR #15 for the current API/documentation correction.
 - [ ] 6.4 Clarify F04/F05/F06 report chronology through new later independent reports (never edit prior reports); verify each new report is unique, PASS, path-valid and committed after the older BLOCKED attempts.
 
 ## 7. Integrated automated verification
 
-- [ ] 7.1 Run `bash scripts/gates.sh` through Docker after code/docs integration; require Ruff, format, PostgreSQL-backed tests and report-immutability check to pass.
-- [ ] 7.2 Run `openspec validate --all --strict`, `git diff --check`, and a JSON/schema check for project state; fix every reported issue before requesting independent evaluation.
+- [x] 7.1 After code/documentation integration, `bash scripts/gates.sh` via Git Bash + Docker passed Ruff, formatting, report-immutability checks, and 102 PostgreSQL-backed tests (including concurrency).
+- [x] 7.2 `openspec validate --all --strict`: 9 passed; `git diff --check`: passed; the full Docker gate included `test_project_state_matches_declared_schema_shape` and passed. No validation issues remain.
 
 ## 8. Independent feature evaluations
 

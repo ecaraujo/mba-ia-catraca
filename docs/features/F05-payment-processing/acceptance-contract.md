@@ -11,8 +11,8 @@ F01/F04 integradas, Docker/PostgreSQL/Redis ativos, worker saudável, avaliador 
 | ID | Critério PRD | Verificação | Resultado esperado |
 |---|---|---|---|
 | F05-C01 | PRD-PAYMENT-01 | Comprar com cartão inválido e conferir Ticket/PaymentAttempt/logs | Rejeição antes do Ticket; PAN ausente de banco, fila e logs |
-| F05-C02 | PRD-PAYMENT-01 | Cronometrar final 0001 e 0002 em modo padrão | 0001 approved, 0002 declined, ambos 2–5 segundos |
-| F05-C03 | PRD-PAYMENT-01 | Cronometrar final 0003 e 0004 em modo padrão | 0003 approved, 0004 declined, ambos 30–40 segundos |
+| F05-C02 | PRD-PAYMENT-01 / PRD-X13 | No harness Docker F01, com worker/Redis reais, cronometrar final 0001 e 0002 em modo padrão | 0001 approved, 0002 declined, ambos 2–5 segundos |
+| F05-C03 | PRD-PAYMENT-01 / PRD-X13 | No harness Docker F01, com worker/Redis reais, cronometrar final 0003 e 0004 em modo padrão | 0003 approved, 0004 declined, ambos 30–40 segundos |
 | F05-C04 | PRD-PAYMENT-01 | Comprar outro final válido em modo padrão | Declined em 2–5 segundos |
 | F05-C05 | PRD-PAYMENT-02 / PRD-X06 | Enviar compra lenta e capturar resposta + inventário antes de 30s | HTTP retorna pending rapidamente; seat ocupado até resultado |
 | F05-C06 | PRD-PAYMENT-02 | Aguardar aprovação/recusa de compra e consultar inventory | Approved→confirmed/ocupado; declined→vaga liberada |

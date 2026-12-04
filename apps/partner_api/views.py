@@ -4,6 +4,7 @@ import json
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.http import JsonResponse
+from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
@@ -43,7 +44,7 @@ def _json_body(request):
         payload = json.loads(request.body)
     except (json.JSONDecodeError, UnicodeDecodeError):
         return None
-    if not isinstance(payload, dict) or set(payload) != {"buyerEmail", "cardNumber"}:
+    if not isinstance(payload, dict) or not {"buyerEmail", "cardNumber"} <= set(payload):
         return None
     email = payload["buyerEmail"]
     card_number = payload["cardNumber"]
@@ -69,7 +70,7 @@ def list_events(request):
         {
             "id": event.pk,
             "name": event.name,
-            "startsAt": event.starts_at.isoformat(),
+            "startsAt": timezone.localtime(event.starts_at).isoformat(),
             "priceCents": event.price_cents,
             "availableSeats": available_seats(event),
         }
