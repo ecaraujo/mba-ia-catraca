@@ -1,6 +1,6 @@
 # F01 — Contrato de avaliação independente
 
-Status: o relatório independente `reports/2026-12-01-2a25064-independent-subagent-final.md` registrou C01–C08 PASS no commit `2a25064e7b21ec52b9c250d371166adf804a4be7`. A pré-condição deste contrato — clone limpo em host Linux/macOS — não foi atendida nessa avaliação Windows; F01 permanece `in_progress` até validação nesse ambiente.
+Status: a validação Linux/macOS foi executada nos workflows `ubuntu-latest` do PR #24. O relatório mais recente, `reports/2026-12-04-8c93803-independent-linux.md`, registrou C01–C07 PASS e C08 FAIL por incoerência do estado, que ainda apontava para a avaliação Windows. F01 permanece `in_progress` até corrigir o estado e obter novo relatório independente PASS.
 
 ## Pré-requisitos
 
