@@ -14,10 +14,10 @@
 
 ## 3. Independent F07 evaluation
 
-- [x] 3.1 Perform the pre-verdict C11 audit against current `origin/main`. F02–F06 latest reports are PASS, paths exist in main, and evaluated commits are ancestors of main. Current `origin/main` still has F01 `in_progress` with the prior host blocker; this candidate has a newer independent F01 PASS 8/8, but commit `6446c38` and its report are not integrated. C11 prerequisite therefore fails on integration: keep F07 open and hand off the PR/integration blocker; do not start F07 evaluation.
-- [ ] 3.2 Have a fresh independent evaluator run F07-C01–C12 against the integrated candidate and exact contract; create a new immutable report with evidence for every item, without editing implementation or state.
+- [x] 3.1 Perform the pre-verdict C11 audit against integrated `origin/main` commit `6e8260b`. F01–F06 are all `approved/PASS`; each latest report path exists, every cited report has PASS item verdicts, and each evaluated commit is an ancestor of main. Report creation commits are unique; `check-evaluation-report-immutability.sh` passed for `4f4ab07^..6e8260b`. The audit checked F01–F06 only and did not make F07's current verdict a prerequisite.
+- [x] 3.2 A fresh independent evaluator ran F07-C01–C12 against integrated commit `6e8260b` and the exact contract. New immutable report `docs/features/F07-cancellation-reporting/reports/2026-12-04-6e8260b-independent.md` records PASS 12/12, including clean-clone evaluator steps 1–18, two PostgreSQL R07 rounds, 45-second late-payment check, full gates, C11 pre-audit and C12 PR chronology. No implementation or state was edited by the evaluator; report integrated by PR #9.
 
 ## 4. State and post-commit reconciliation
 
-- [ ] 4.1 After the F07 report commit, update `docs/project-state.json` to the actual latest report/commit/result for every feature; set F07 to `approved` only if its report is PASS and all required integration gates pass, otherwise retain `in_progress` with accurate blockers.
+- [x] 4.1 After integrating the F07 report, updated `docs/project-state.json` to the latest PASS report/commit for F07 and its merged PR #9. F07 is `approved` because the independent report is PASS 12/12 and PR plus post-merge gates passed; F01–F06 latest report/state pointers are also current.
 - [ ] 4.2 Run a separate read-only C11 reconciliation after the report and state commits; verify F01–F07 latest reports, passing verdicts, paths, ancestry to `main`, report immutability gate and state coherence, then preserve reconciliation evidence separately.

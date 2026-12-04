@@ -113,17 +113,14 @@
         "F05",
         "F06"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f07-cancellation-reporting",
       "branch": "main",
-      "pullRequest": null,
-      "evaluatedCommit": "755e4eba14f57b7bd7b583fe94f77da6f3024c76",
-      "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-02-755e4eb-independent-final.md",
-      "blockers": [
-        "F07-C11 permanece FAIL: no commit avaliado, o estado apontava para avaliação anterior FAIL; após esta rodada, o relatório independente consolidado também resulta FAIL por C11. É necessário esclarecer o critério autorreferente de C11 sem alterar o enunciado.",
-        "A rodada de correções está somente na main local; PR/integração remota das mudanças desta rodada ainda pendente."
-      ]
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/9",
+      "evaluatedCommit": "6e8260b49f2b7fef1c1c88f93ecb578bd1f7622c",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-04-6e8260b-independent.md",
+      "blockers": []
     }
   ]
 }
