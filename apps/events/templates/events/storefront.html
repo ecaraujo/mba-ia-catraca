@@ -1,31 +1,24 @@
-<!doctype html>
-<html lang="pt-br">
-  <head><meta charset="utf-8"><title>Eventos | Catraca</title></head>
-  <body>
-    <main>
-      <h1>Eventos disponíveis</h1>
-      {% for event in events %}
-        <article>
-          <h2>{{ event.name }}</h2>
-          <p>{{ event.starts_at|date:"d/m/Y H:i" }} · {{ event.location }}</p>
-          <p>R$ {{ event.price_display }}</p>
-          {% if event.display_available_seats > 0 %}
-            <p>Vagas disponíveis: {{ event.display_available_seats }}</p>
-            {% if user.is_authenticated and user.role == "participant" %}
-              <form method="post" action="{% url 'events:purchase' event_id=event.pk %}">
-                {% csrf_token %}
-                <label>Número do cartão simulado <input name="card_number" inputmode="numeric" minlength="16" maxlength="16" required></label>
-                <button type="submit">Comprar ingresso</button>
-              </form>
-            {% elif not user.is_authenticated %}<p>Entre como participante para comprar.</p>{% endif %}
-          {% else %}<p>Ingressos esgotados</p>{% endif %}
-        </article>
-      {% empty %}<p>Nenhum evento disponível.</p>{% endfor %}
-      {% if messages %}{% for message in messages %}<p>{{ message }}</p>{% endfor %}{% endif %}
-      {% if user.is_authenticated and user.role == "participant" %}<a href="{% url 'events:my_tickets' %}">Meus ingressos</a>{% endif %}
-      {% if user.is_authenticated and user.role == "participant" %}
-        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Sair</button></form>
-      {% endif %}
-    </main>
-  </body>
-</html>
+{% extends "base.html" %}
+{% block title %}Eventos | Catraca{% endblock %}
+{% block content %}
+  <main>
+    <h1>Eventos disponíveis</h1>
+    {% for event in events %}
+      <article>
+        <h2>{{ event.name }}</h2>
+        <p>{{ event.starts_at|date:"d/m/Y H:i" }} · {{ event.location }}</p>
+        <p>R$ {{ event.price_display }}</p>
+        {% if event.display_available_seats > 0 %}
+          <p>Vagas disponíveis: {{ event.display_available_seats }}</p>
+          {% if user.is_authenticated and user.role == "participant" %}
+            <form method="post" action="{% url 'events:purchase' event_id=event.pk %}">
+              {% csrf_token %}
+              <label>Número do cartão simulado <input name="card_number" inputmode="numeric" minlength="16" maxlength="16" required></label>
+              <button type="submit">Comprar ingresso</button>
+            </form>
+          {% elif not user.is_authenticated %}<p>Entre como participante para comprar.</p>{% endif %}
+        {% else %}<p>Ingressos esgotados</p>{% endif %}
+      </article>
+    {% empty %}<p>Nenhum evento disponível.</p>{% endfor %}
+  </main>
+{% endblock %}

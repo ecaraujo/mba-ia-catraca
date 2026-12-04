@@ -1,18 +1,15 @@
-<!doctype html>
-<html lang="pt-br">
-  <head><meta charset="utf-8"><title>Meus ingressos | Catraca</title></head>
-  <body>
-    <main>
-      <h1>Meus ingressos</h1>
-      {% for ticket in tickets %}
-        <article>
-          <h2>{{ ticket.event.name }}</h2>
-          <p>Status: {{ ticket.get_status_display }}</p>
-          <p>Código: {{ ticket.code }}</p>
-        </article>
-      {% empty %}<p>Você ainda não possui ingressos.</p>{% endfor %}
-      <p><a href="{% url 'events:storefront' %}">Voltar à vitrine</a></p>
-      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Sair</button></form>
-    </main>
-  </body>
-</html>
+{% extends "base.html" %}
+{% block title %}Meus ingressos | Catraca{% endblock %}
+{% block content %}
+  <main>
+    <h1>Meus ingressos</h1>
+    {% for ticket in tickets %}
+      <article>
+        <h2>{{ ticket.event.name }}</h2>
+        <p>Status: {{ ticket.get_status_display }}</p>
+        <p>Código: {{ ticket.code }}</p>
+      </article>
+    {% empty %}<p>Você ainda não possui ingressos.</p>{% endfor %}
+    <p><a href="{% url 'events:storefront' %}">Voltar à vitrine</a></p>
+  </main>
+{% endblock %}

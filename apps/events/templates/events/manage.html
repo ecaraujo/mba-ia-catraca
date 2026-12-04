@@ -1,36 +1,32 @@
-<!doctype html>
-<html lang="pt-br">
-  <head><meta charset="utf-8"><title>{{ event.name }} | Catraca</title></head>
-  <body>
-    <main>
-      <h1>{{ event.name }}</h1><p>Status: {{ event.get_status_display }}</p>
-      <p><a href="{% url 'events:organizer_events' %}">Meus eventos</a></p>
-      {% if messages %}{% for message in messages %}<p>{{ message }}</p>{% endfor %}{% endif %}
-      {% if event.status == "cancelled" %}<p>Evento cancelado</p>{% endif %}
-      <h2>Painel do evento</h2>
-      <dl>
-        <dt>Confirmados</dt><dd>{{ dashboard.confirmed }}</dd>
-        <dt>Pendentes</dt><dd>{{ dashboard.pending }}</dd>
-        <dt>Check-ins</dt><dd>{{ dashboard.check_ins }}</dd>
-        <dt>Vagas disponíveis</dt><dd>{{ dashboard.available_seats }}</dd>
-        <dt>Receita</dt><dd>R$ {{ dashboard.revenue_display|floatformat:2 }}</dd>
-        <dt>Estornados</dt><dd>{{ dashboard.refunded }}</dd>
-      </dl>
-      {% if event.status != "cancelled" %}
-        <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Salvar alterações</button></form>
-      {% endif %}
-      {% if event.status == "draft" %}
-        <form method="post" action="{% url 'events:publish' event_id=event.pk %}">{% csrf_token %}<button type="submit">Publicar evento</button></form>
-      {% endif %}
-      {% if event.status == "published" %}
-        <form method="post" action="{% url 'events:cancel' event_id=event.pk %}">{% csrf_token %}<button type="submit">Cancelar evento</button></form>
-      {% endif %}
-      {% if event.status != "cancelled" %}
-        <form method="post" action="{% url 'events:check_in' event_id=event.pk %}">
-          {% csrf_token %}<label>Código do ingresso <input name="code" maxlength="8" required></label>
-          <button type="submit">Validar check-in</button>
-        </form>
-      {% endif %}
-    </main>
-  </body>
-</html>
+{% extends "base.html" %}
+{% block title %}{{ event.name }} | Catraca{% endblock %}
+{% block content %}
+  <main>
+    <h1>{{ event.name }}</h1><p>Status: {{ event.get_status_display }}</p>
+    {% if event.status == "cancelled" %}<p>Evento cancelado</p>{% endif %}
+    <h2>Painel do evento</h2>
+    <dl>
+      <dt>Confirmados</dt><dd>{{ dashboard.confirmed }}</dd>
+      <dt>Pendentes</dt><dd>{{ dashboard.pending }}</dd>
+      <dt>Check-ins</dt><dd>{{ dashboard.check_ins }}</dd>
+      <dt>Vagas disponíveis</dt><dd>{{ dashboard.available_seats }}</dd>
+      <dt>Receita</dt><dd>R$ {{ dashboard.revenue_display|floatformat:2 }}</dd>
+      <dt>Estornados</dt><dd>{{ dashboard.refunded }}</dd>
+    </dl>
+    {% if event.status != "cancelled" %}
+      <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Salvar alterações</button></form>
+    {% endif %}
+    {% if event.status == "draft" %}
+      <form method="post" action="{% url 'events:publish' event_id=event.pk %}">{% csrf_token %}<button type="submit">Publicar evento</button></form>
+    {% endif %}
+    {% if event.status == "published" %}
+      <form method="post" action="{% url 'events:cancel' event_id=event.pk %}">{% csrf_token %}<button type="submit">Cancelar evento</button></form>
+    {% endif %}
+    {% if event.status != "cancelled" %}
+      <form method="post" action="{% url 'events:check_in' event_id=event.pk %}">
+        {% csrf_token %}<label>Código do ingresso <input name="code" maxlength="8" required></label>
+        <button type="submit">Validar check-in</button>
+      </form>
+    {% endif %}
+  </main>
+{% endblock %}

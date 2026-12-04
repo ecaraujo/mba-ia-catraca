@@ -1,15 +1,12 @@
-<!doctype html>
-<html lang="pt-br">
-  <head><meta charset="utf-8"><title>Criar conta | Catraca</title></head>
-  <body>
-    <main>
-      <h1>Criar conta de participante</h1>
-      <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Criar conta</button>
-      </form>
-      <p><a href="{% url 'accounts:login' %}">Entrar</a></p>
-    </main>
-  </body>
-</html>
+{% extends "base.html" %}
+{% block title %}Criar conta | Catraca{% endblock %}
+{% block content %}
+  <main>
+    <h1>Criar conta de participante</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Criar conta</button>
+    </form>
+  </main>
+{% endblock %}

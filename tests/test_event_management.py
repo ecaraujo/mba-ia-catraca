@@ -271,6 +271,53 @@ def test_management_form_preserves_start_time_when_editing(organizer):
     assert event.price_cents == 15000
 
 
+def test_rejected_capacity_edit_renders_saved_event_values_and_error(organizer):
+    event = Event.objects.create(
+        owner=organizer,
+        name="Saved event title",
+        starts_at=timezone.now() + timedelta(days=10),
+        location="Saved venue",
+        capacity=3,
+        price_cents=10000,
+        status=Event.Status.PUBLISHED,
+    )
+    Ticket.objects.create(
+        event=event,
+        buyer_email="pending@example.test",
+        price_cents=10000,
+        status=Ticket.Status.PENDING,
+    )
+    Ticket.objects.create(
+        event=event,
+        buyer_email="confirmed@example.test",
+        price_cents=10000,
+        status=Ticket.Status.CONFIRMED,
+    )
+    client = Client()
+    client.force_login(organizer)
+    starts_at_input = timezone.localtime(event.starts_at).strftime("%Y-%m-%dT%H:%M")
+
+    response = client.post(
+        f"/organizer/events/{event.pk}/",
+        {
+            "name": "Unsaved event title",
+            "starts_at": starts_at_input,
+            "location": "Unsaved venue",
+            "capacity": "1",
+            "price": "50.00",
+        },
+    )
+
+    assert response.status_code == 200
+    event.refresh_from_db()
+    assert event.name == "Saved event title"
+    assert event.location == "Saved venue"
+    assert event.capacity == 3
+    assert b"Saved event title" in response.content
+    assert b"Saved venue" in response.content
+    assert "A lotação não pode ficar abaixo das vagas ocupadas.".encode() in response.content
+
+
 def test_organizer_event_list_only_shows_owned_events(organizer):
     other_organizer = User.objects.create_user(
         email="other-organizer@example.com",
