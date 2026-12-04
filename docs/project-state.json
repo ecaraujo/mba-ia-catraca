@@ -1,23 +1,21 @@
 {
   "project": "catraca-mvp",
   "sourceBrief": "docs/enunciado.md",
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-04",
   "features": [
     {
       "id": "F01",
       "name": "Foundation and Harness",
       "wave": 0,
       "dependsOn": [],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f01-foundation-and-harness",
-      "branch": "fix/f07-evaluation-closeout-20261202",
-      "pullRequest": null,
+      "branch": "main",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/7",
       "evaluatedCommit": "6446c38ec6399b4c437f951b17082001ba7071e2",
       "latestEvaluationResult": "PASS",
       "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-03-6446c38-independent.md",
-      "blockers": [
-        "Avaliação independente F01: PASS 8/8 no commit 6446c38. O relatório e o commit avaliado ainda não estão integrados à main; manter F01 em andamento até a integração via PR."
-      ]
+      "blockers": []
     },
     {
       "id": "F02",
