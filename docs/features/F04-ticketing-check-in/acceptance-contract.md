@@ -16,7 +16,7 @@ Docker/Compose; PostgreSQL real; clone com F01–F03 integradas; participante e 
 | F04-C04 | PRD-TICKET-03 / PRD-X03 | Inspecionar configuração do teste e infraestrutura | PostgreSQL real, múltiplas conexões/requests HTTP; nenhum lock in-memory ou SQLite como prova |
 | F04-C05 | PRD-X04 | Comprar como participante; tentar abrir área organizador; conferir lista de outro usuário | Compra é permitida como participante; área e tickets alheios permanecem protegidos |
 | F04-C06 | PRD-X05 | Criar draft e publicado, comprar de cada, editar preço entre compras | Draft não vende; published vende; snapshot antigo e novo corretos |
-| F04-C07 | PRD-TICKET-04 | Rodar casos ordered: código inválido/outro evento, evento cancelado, pending/declined, usado, válido | Mensagens R10 byte a byte e na precedência definida |
+| F04-C07 | PRD-TICKET-04 | Rodar casos ordered: código inválido/outro evento, evento cancelado, pending/declined, usado, válido; repetir estados com código em minúsculas e espaços ao redor | Código é normalizado; mensagens R10 seguem byte a byte e na precedência definida |
 | F04-C08 | PRD-TICKET-05 | Dar check-in em confirmado e consultar status/painel | `checkedIn=true`; status continua confirmed e ticket continua ocupado |
 | F04-C09 | PRD-X06 | Com gateway controlado, observar criação e transição de ticket | Ticket começa pending/ocupando vaga; contrato permite F05 confirmar/recusar e refletir vaga |
 | F04-C10 | PRD-TICKET-06 | Esvaziar disponibilidade e abrir/tentar comprar pela vitrine | Interface exibe literalmente `Ingressos esgotados` e não cria ticket |

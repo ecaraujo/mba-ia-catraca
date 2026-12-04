@@ -125,7 +125,7 @@ def check_in_ticket(*, event_id: str, code: str, using="default") -> CheckInResu
         ticket = (
             Ticket.objects.using(using)
             .select_for_update()
-            .filter(event_id=event.pk, code=code.strip())
+            .filter(event_id=event.pk, code=code.strip().upper())
             .first()
         )
 
@@ -158,12 +158,3 @@ def apply_payment_result(*, ticket_id: str, approved: bool, using="default") -> 
     ticket.status = Ticket.Status.CONFIRMED if approved else Ticket.Status.DECLINED
     ticket.save(using=using, update_fields=("status",))
     return True
-
-
-class CapacityEditError(ValidationError):
-    pass
-
-
-def assert_capacity_not_below_occupancy(event, new_capacity, *, using="default"):
-    if new_capacity < occupied_ticket_count(event.pk, using=using):
-        raise CapacityEditError({"capacity": "A lotação não pode ficar abaixo das vagas ocupadas."})

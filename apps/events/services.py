@@ -2,8 +2,9 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 
 from apps.ticketing.models import Ticket
+from apps.ticketing.services import occupied_ticket_count
 
-from .models import Event, occupied_ticket_count
+from .models import Event
 
 
 @transaction.atomic

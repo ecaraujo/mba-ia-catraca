@@ -57,27 +57,11 @@ class Event(models.Model):
 
     @property
     def available_seats(self):
-        if self.status == self.Status.CANCELLED:
-            return 0
-        return max(self.capacity - occupied_ticket_count(self.pk), 0)
+        from apps.ticketing.services import available_seats
+
+        return available_seats(self)
 
 
 def sellable_events():
     """Single public visibility query shared by storefront and partner API."""
     return Event.objects.sellable()
-
-
-def occupied_ticket_count(event_id, *, using="default"):
-    """Count canonical F04 inventory statuses; imported lazily for wave integration."""
-    from django.apps import apps
-
-    try:
-        ticket_model = apps.get_model("ticketing", "Ticket")
-    except LookupError:
-        # The F03-only wave has no ticket table yet; F04 supplies it before sales exist.
-        return 0
-    return (
-        ticket_model.objects.using(using)
-        .filter(event_id=event_id, status__in=("pending", "confirmed"))
-        .count()
-    )
