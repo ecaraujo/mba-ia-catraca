@@ -31,8 +31,8 @@
 
 - [x] 6.1 Correct `$API` to the host root, add exact `$WEB`/`$API`/`$KEY` commands and account/organizer URLs; `scripts/up.sh` succeeded and the documented authenticated GET returned HTTP 200 in the Docker harness.
 - [x] 6.2 Add the delivery-rules checklist and explain stack rationale, PostgreSQL R07 lock/count/insert and evidence, asynchronous gateway/outbox/reconciliation/ETA/acks_late, evaluator isolation, Gunicorn's one-worker default, and local DEBUG/HTTPS coupling. Verified against Compose, settings, entrypoint, ticketing/payment code, architecture and AGENTS instructions.
-- [x] 6.3 Replaced the PR list with implementation and follow-up columns, identified Wave 3 PRs #1/#3 as parallel, and listed each feature's spec/design/tasks/contract/reports paths. Cross-checked GitHub and `project-state.json`; table includes evaluation PRs #16–#21 and distinguishes the F05 FAIL report from its pending re-evaluation.
-- [ ] 6.4 Clarify F04/F05/F06 report chronology through new later independent reports (never edit prior reports); F04/F06 current reports are unique PASS and integrated (#21/#19). F05's initial FAIL remains preserved by #20; its fresh follow-up report is in progress.
+- [x] 6.3 Replaced the PR list with implementation and follow-up columns, identified Wave 3 PRs #1/#3 as parallel, and listed each feature's spec/design/tasks/contract/reports paths. Cross-checked GitHub and `project-state.json`; table includes evaluation PRs #16–#21 and #23 and distinguishes the preserved F05 FAIL report from its later PASS re-evaluation.
+- [x] 6.4 Clarify F04/F05/F06 report chronology through later independent reports (never edit prior reports); F04/F06 PASS reports are integrated (#21/#19). F05's initial FAIL remains preserved by #20 and the fresh PASS re-evaluation is integrated by #23.
 
 ## 7. Integrated automated verification
 
@@ -43,12 +43,12 @@
 
 - [x] 8.1 Fresh independent evaluator assessed F01 on `160925c4046bd068eebb79068b860b7ecd56283f`; new PASS 8/8 report is integrated by PR #17. Report metadata/path and evaluated-commit ancestry verified.
 - [x] 8.2 Fresh independent evaluators assessed F02/F03 on `160925c4046bd068eebb79068b860b7ecd56283f`; new PASS reports (8/8 each) are integrated by PRs #18/#16. Report metadata/paths and evaluated-commit ancestry verified.
-- [ ] 8.3 F04 and F06 have new independent PASS reports integrated by #21/#19, including two PostgreSQL R07 rounds and all API routes/validation order. F05's first report (#20) is FAIL due to incomplete evidence; a fresh evaluator is repeating C01/C04–C09 before a later immutable report.
+- [x] 8.3 F04 and F06 have new independent PASS reports integrated by #21/#19, including two PostgreSQL R07 rounds and all API routes/validation order. F05's first report (#20) remains immutable as FAIL; a fresh independent re-evaluation PASS is integrated by #23.
 - [ ] 8.4 Have a fresh independent evaluator assess F07 against its contract and the updated README/PR traceability, then create a new immutable PASS report; verify C10 clean-clone flow and C12 PR chronology evidence.
 
 ## 9. Project state and post-commit reconciliation
 
-- [ ] 9.1 State now points to the newest integrated reports; F01–F04/F06 are `approved`, while F05/F07 remain `in_progress`. Final reconciliation and `completed` status wait for F05 PASS, F07 evaluation/C11, clean-clone flow, and post-commit gates.
+- [ ] 9.1 State now points to the newest integrated reports; F01–F06 are `approved`, while F07 remains `in_progress`. Final reconciliation and `completed` status wait for F07 evaluation/C11, clean-clone flow, and post-commit gates.
 - [ ] 9.2 Perform a separate read-only post-commit C11 reconciliation of all seven completed features, report chronology/immutability, state coherence, and PR integration; store evidence outside `reports/`, then verify the evidence file exists in main.
 
 ## 10. Final evaluator flow
