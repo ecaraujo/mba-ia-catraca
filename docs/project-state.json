@@ -75,13 +75,13 @@
         "F01",
         "F04"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f05-payment-processing",
       "branch": "main",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/20",
-      "evaluatedCommit": "160925c4046bd068eebb79068b860b7ecd56283f",
-      "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F05-payment-processing/reports/2026-12-04-160925c-independent.md",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/23",
+      "evaluatedCommit": "7ac1658f8ceb9dbd72934b2ca9080aca0c947b14",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F05-payment-processing/reports/2026-12-04-7ac1658-independent-recheck.md",
       "blockers": []
     },
     {
