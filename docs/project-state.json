@@ -1,7 +1,7 @@
 {
   "project": "catraca-mvp",
   "sourceBrief": "docs/enunciado.md",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "features": [
     {
       "id": "F01",
@@ -10,13 +10,13 @@
       "dependsOn": [],
       "status": "in_progress",
       "openSpecChangeId": "f01-foundation-and-harness",
-      "branch": "main",
+      "branch": "fix/f07-evaluation-closeout-20261202",
       "pullRequest": null,
-      "evaluatedCommit": "2a25064e7b21ec52b9c250d371166adf804a4be7",
+      "evaluatedCommit": "6446c38ec6399b4c437f951b17082001ba7071e2",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-01-2a25064-independent-subagent-final.md",
+      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-03-6446c38-independent.md",
       "blockers": [
-        "O avaliador independente usou Windows com containers Linux; host Linux/macOS não foi exercitado."
+        "Avaliação independente F01: PASS 8/8 no commit 6446c38. O relatório e o commit avaliado ainda não estão integrados à main; manter F01 em andamento até a integração via PR."
       ]
     },
     {
@@ -28,11 +28,11 @@
       ],
       "status": "approved",
       "openSpecChangeId": "f02-identity-access",
-      "branch": "feature/f02-identity-access",
+      "branch": "main",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/4",
-      "evaluatedCommit": "11b239b810d52b7726204116d85fc90f3a21f1e6",
+      "evaluatedCommit": "433a11d88e6405187e27f43e45be961fbc391d76",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-12-01-11b239b-independent-subagent-final.md",
+      "latestEvaluationReport": "docs/features/F02-identity-access/reports/2026-12-02-433a11d-independent.md",
       "blockers": []
     },
     {
@@ -44,11 +44,11 @@
       ],
       "status": "approved",
       "openSpecChangeId": "f03-event-management",
-      "branch": "feature/f03-event-management",
+      "branch": "main",
       "pullRequest": null,
-      "evaluatedCommit": "09129cfe69a825cb65a47ca57a956cf536518915",
+      "evaluatedCommit": "433a11d88e6405187e27f43e45be961fbc391d76",
       "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-01-09129cf-independent-c08.md",
+      "latestEvaluationReport": "docs/features/F03-event-management/reports/2026-12-02-433a11d-independent.md",
       "blockers": []
     },
     {
@@ -117,14 +117,14 @@
       ],
       "status": "in_progress",
       "openSpecChangeId": "f07-cancellation-reporting",
-      "branch": "feature/f07-cancellation-reporting",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/5",
-      "evaluatedCommit": "5ae9ec79f273fc3f40f095e3bbc644a0ee7c5e06",
+      "branch": "main",
+      "pullRequest": null,
+      "evaluatedCommit": "755e4eba14f57b7bd7b583fe94f77da6f3024c76",
       "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-01-5ae9ec7-independent-final.md",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-02-755e4eb-independent-final.md",
       "blockers": [
-        "F07-C11 foi FAIL: no snapshot avaliado, a avaliação mais recente de F07 ainda era FAIL; o C11 exige PASS independente de cada item, coerência de state/report e imutabilidade após commit. C01–C10 e C12 passaram na nova avaliação.",
-        "F01-C01 permanece sem evidência no host Linux/macOS exigido pelo pré-requisito do contrato; a avaliação independente foi executada em Windows com containers Linux."
+        "F07-C11 permanece FAIL: no commit avaliado, o estado apontava para avaliação anterior FAIL; após esta rodada, o relatório independente consolidado também resulta FAIL por C11. É necessário esclarecer o critério autorreferente de C11 sem alterar o enunciado.",
+        "A rodada de correções está somente na main local; PR/integração remota das mudanças desta rodada ainda pendente."
       ]
     }
   ]

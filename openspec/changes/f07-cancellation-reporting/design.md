@@ -18,6 +18,12 @@ F03 owns event publication, F04 owns ticket inventory/check-in, F05 owns asynchr
 - Compute dashboard aggregates from authoritative Ticket rows: confirmed count includes checked-in confirmed; pending count is pending; check-ins means status confirmed AND checked-in; availability is capacity minus pending/confirmed (zero when cancelled); revenue is `SUM(price_cents)` where status confirmed; refunded count is status refunded. Partner tickets are naturally included because F06 shares the Ticket table/service.
 - Keep aggregates simple SQL/database queries for MVP; no cache or materialized view, avoiding stale metrics.
 
+### Evaluation state reconciliation
+
+- C11 has a pre-verdict phase and a post-commit phase. The independent evaluator audits F01–F06 before issuing the F07 report; the current F07 report/result is excluded from prerequisites to avoid self-reference. F07's own behavior and every other C01–C12 item remain fully in scope.
+- After the evaluator report is committed, the integrator updates `docs/project-state.json` to point to that immutable report and its actual result, then runs a read-only reconciliation across F01–F07. Final reconciliation requires latest independent PASS reports, tracked report paths, evaluated commits ancestral to the evaluated `main`, consistent state, and a passing report-immutability gate.
+- A failed F07 evaluation remains `in_progress`/FAIL and may be corrected and evaluated again with a new report. `completed` is permitted only after a passing post-commit reconciliation and all other brief integration requirements. Reconciliation is process evidence; it must not edit or replace evaluator reports.
+
 ## Risks / Trade-offs
 
 - [Large ticket set could exceed 10-second cancellation] -> use set-based updates, index `(event_id,status)`, measure evaluator scenario and fail cancellation atomically if transition cannot commit; scope is small events.

@@ -291,6 +291,13 @@ def test_playwright_cancellation_updates_panel_storefront_and_partner_api(live_s
         assert page.locator("dd").all_text_contents() == ["0", "0", "0", "0", "R$ 0,00", "1"]
         assert "Evento cancelado" in page.locator("main").inner_text()
 
+        # The step-14 check happens after waiting for the late gateway result,
+        # so the cancelled message must survive a fresh GET without flash state.
+        page.reload()
+        assert page.get_by_text("Evento cancelado", exact=True).count() == 1
+        assert page.get_by_label("Código do ingresso").count() == 0
+        assert page.get_by_role("link", name="Meus eventos").is_visible()
+
         page.goto(f"{live_server.url}{reverse('events:storefront')}")
         assert "Browser cancellation event" not in page.locator("body").inner_text()
         api_events = page.request.get(

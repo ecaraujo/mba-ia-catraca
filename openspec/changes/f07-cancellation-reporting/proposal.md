@@ -10,6 +10,7 @@ Cancelamento, pagamento tardio e painel precisam compartilhar a mesma visão fin
 - Resolver em até 10 segundos tickets pending→cancelled e confirmed→refunded.
 - Garantir que resultados tardios do gateway não alterem estados terminais.
 - Exibir indicadores e receita com definições exatas do brief, incluindo vendas dos dois canais.
+- Formalizar a auditoria de avaliação/estado de F07 em duas fases, evitando autorreferência: pré-auditoria das features F01–F06 e reconciliação pós-commit de F01–F07.
 
 ## Capabilities
 

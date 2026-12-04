@@ -6,6 +6,21 @@ Cancel published events irreversibly and present ticket, capacity, check-in and 
 
 ## ADDED Requirements
 
+### Requirement: F07 evaluation reconciliation avoids self-reference
+The F07 acceptance process SHALL audit the already integrated F01–F06 records before issuing the F07 independent verdict, and SHALL perform a separate read-only reconciliation over F01–F07 after committing the F07 report and updating project state. The current F07 report SHALL NOT be a prerequisite to its own evaluation. This process clarification SHALL NOT waive any F07 acceptance criterion or the final requirement that every feature's latest independent evaluation passes.
+
+#### Scenario: Re-evaluate F07 after a prior failure
+- **WHEN** F01–F06 satisfy the pre-evaluation audit and F07 has a prior FAIL or in_progress state
+- **THEN** the independent evaluator can execute all F07 criteria and record a new immutable report without treating the prior F07 result as a prerequisite
+
+#### Scenario: Reconcile after a passing F07 report
+- **WHEN** the F07 evaluator report is committed and project state points to its actual result
+- **THEN** the integrator performs read-only reconciliation of F01–F07 and permits completed only if all latest independent reports pass, report paths/commits/state are coherent, commits are integrated in main, and report immutability passes
+
+#### Scenario: F07 evaluation fails
+- **WHEN** any F07 criterion fails
+- **THEN** project state records the actual FAIL/in_progress result, no completed status is set, and correction/re-evaluation uses a new report without modifying prior reports
+
 ### Requirement: Organizer cancellation is irreversible
 The owning organizer SHALL be able to cancel a published event once; cancellation SHALL remove it from public listings and purchases and prevent future edits or republication.
 

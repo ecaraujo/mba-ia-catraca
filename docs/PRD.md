@@ -68,7 +68,7 @@ F01 --------------------|           +--> F04 --> +--> F05 --+
 - **PRD-CONTRACT-01:** modelos/campos/estados e interfaces internas consumidas nas waves estão documentados, sem contratos duplicados.
 - **PRD-HARNESS-05:** AGENTS.md e README mapeiam comandos, endereços, credenciais fictícias da seed, artefatos por feature, decisões e PRs paralelos conforme o brief.
 - **PRD-STATE-01:** arquivo de estado lista todas as features e reflete estado real, PR, commit avaliado, veredito e caminho do relatório mais recente sem reportar trabalho não feito.
-- **PRD-EVAL-01:** cada feature recebe avaliação por agente/contexto independente, relatório por item com evidência real e relatório imutável após commit; reprovação cria novo relatório.
+- **PRD-EVAL-01:** cada feature recebe avaliação por agente/contexto independente, relatório por item com evidência real e relatório imutável após commit; reprovação cria novo relatório. A avaliação independente de F07 é bifásica para evitar autorreferência: antes de emitir o relatório F07, C11 audita F01–F06 integradas e aprovadas; o resultado/relatório F07 desta execução não é pré-requisito dessa auditoria. Depois do commit do relatório F07, o integrador atualiza o estado do projeto e executa uma reconciliação somente de leitura de F01–F07, verificando resultados mais recentes PASS, relatórios rastreáveis e imutáveis, commits avaliados integrados em `main` e coerência do estado. `completed` depende dessa reconciliação e de todos os demais critérios do enunciado; falha em F07 mantém a feature aberta para correção e nova avaliação.
 
 ### F02
 - **PRD-IAM-01:** participante cria conta com nome, e-mail e senha; entra/sai e acessa apenas seus próprios ingressos.

@@ -38,6 +38,7 @@ PRD: `docs/PRD.md`; matrix: `docs/traceability.md`; architecture/ADRs: `docs/arc
 3. Each feature gets a dedicated branch/worktree and PR. Parallel work means actual overlapping commits in separate branches, followed by real PR merges; use unique Compose project names/ports/volumes per worktree.
 4. Do not mark `completed` until implementation, independent PASS report, PR integration, and applicable gates all exist.
 5. Preserve each evaluator report after its creating commit. A correction produces a new report file; never overwrite a prior result.
+6. For F07-C11, the independent evaluator first audits F01–F06 only; the F07 result currently being produced cannot be a prerequisite to itself. After the report is committed, the integrator updates project state and performs a separate read-only reconciliation of F01–F07, including the report-immutability gate. Keep F07 in_progress after FAIL; only set completed after the post-commit reconciliation and all other DoD conditions pass. Store reconciliation evidence separately from evaluator reports.
 
 ## Public environment commands
 

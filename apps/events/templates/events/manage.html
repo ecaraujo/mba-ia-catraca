@@ -4,7 +4,9 @@
   <body>
     <main>
       <h1>{{ event.name }}</h1><p>Status: {{ event.get_status_display }}</p>
+      <p><a href="{% url 'events:organizer_events' %}">Meus eventos</a></p>
       {% if messages %}{% for message in messages %}<p>{{ message }}</p>{% endfor %}{% endif %}
+      {% if event.status == "cancelled" %}<p>Evento cancelado</p>{% endif %}
       <h2>Painel do evento</h2>
       <dl>
         <dt>Confirmados</dt><dd>{{ dashboard.confirmed }}</dd>
