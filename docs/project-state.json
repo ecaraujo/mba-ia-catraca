@@ -8,7 +8,7 @@
       "name": "Foundation and Harness",
       "wave": 0,
       "dependsOn": [],
-      "status": "approved",
+      "status": "completed",
       "openSpecChangeId": "f01-foundation-and-harness",
       "branch": "main",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/28",
@@ -24,7 +24,7 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "approved",
+      "status": "completed",
       "openSpecChangeId": "f02-identity-access",
       "branch": "main",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/18",
@@ -40,7 +40,7 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "approved",
+      "status": "completed",
       "openSpecChangeId": "f03-event-management",
       "branch": "main",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/16",
@@ -58,7 +58,7 @@
         "F02",
         "F03"
       ],
-      "status": "approved",
+      "status": "completed",
       "openSpecChangeId": "f04-ticketing-check-in",
       "branch": "main",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/21",
@@ -75,7 +75,7 @@
         "F01",
         "F04"
       ],
-      "status": "approved",
+      "status": "completed",
       "openSpecChangeId": "f05-payment-processing",
       "branch": "main",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/23",
@@ -93,7 +93,7 @@
         "F03",
         "F04"
       ],
-      "status": "approved",
+      "status": "completed",
       "openSpecChangeId": "f06-partner-api",
       "branch": "main",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/19",
@@ -113,7 +113,7 @@
         "F05",
         "F06"
       ],
-      "status": "approved",
+      "status": "completed",
       "openSpecChangeId": "f07-cancellation-reporting",
       "branch": "main",
       "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/30",
