@@ -125,6 +125,9 @@ Cada aresta do grafo tem pelo menos um critério; estes itens também aparecem n
 | PRD-X10 | F04 → F07 | Cancelamento transforma estados conforme regra e painel recalcula tickets/vagas sem confundir check-in. |
 | PRD-X11 | F05 → F07 | Gateway lento concluído após cancelamento não reverte refunded/cancelled; receita só considera confirmed. |
 | PRD-X12 | F06 → F07 | Tickets API participam dos mesmos números e transições de cancelamento que tickets web. |
+| PRD-X13 | F01 → F05 | O harness F01 inicia os serviços de fila reais usados por F05, que executa aprovações/recusas nos tempos padrão e lento sem runtime Python ou broker no host. |
+| PRD-X14 | F01 → F06 | O ambiente/seed local de F01 fornece a chave de parceiro ativa e o harness Docker; F06 autentica as três rotas, rejeita chaves ausentes/inválidas e atende chamadas válidas. |
+| PRD-X15 | F01 → F07 | O clone limpo e os comandos Docker de F01 iniciam o sistema integrado exercitado pelo fluxo F07 e permitem teardown/restart com seed funcional. |
 
 ## Rastreabilidade R01–R13
 

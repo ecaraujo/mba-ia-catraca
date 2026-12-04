@@ -10,10 +10,10 @@ F01/F03/F04 integradas; F05 para lifecycle; Docker ativo; chave local da seed co
 
 | ID | Critério PRD | Verificação | Resultado esperado |
 |---|---|---|---|
-| F06-C01 | PRD-API-01 | Chamar cada rota sem chave e com chave inválida | HTTP 401 `{"error":"unauthorized"}` em todas |
-| F06-C02 | PRD-API-01 / PRD-X07 | Consultar listagem com eventos draft, published e cancelled | 200 array; só published não cancelados; fields/types exatos; seats coerentes |
-| F06-C03 | PRD-API-02 | POST válido e capturar response antes do gateway | 202 com ticketId, code e pending; sem esperar gateway |
-| F06-C04 | PRD-API-02 | Enviar body inválido com ID de evento inexistente | 422 `invalid_request`, provando precedência do body |
+| F06-C01 | PRD-API-01 / PRD-X14 | Com a chave local ativa provisionada pela seed F01, chamar cada rota; repetir sem chave e com chave inválida | Chamadas autenticadas usam o harness F01; ausente/inválida retorna HTTP 401 `{"error":"unauthorized"}` em todas |
+| F06-C02 | PRD-API-01 / PRD-X07 | Consultar listagem com eventos draft, published e cancelled; comparar `startsAt` com o mesmo instante no fuso configurado | 200 array; só published não cancelados; fields/types exatos; seats coerentes; timestamp tem offset local e preserva o instante |
+| F06-C03 | PRD-API-02 | POST válido com campos obrigatórios e extras desconhecidos; capturar response antes do gateway | 202 com ticketId, code e pending; extras ignorados; sem esperar gateway |
+| F06-C04 | PRD-API-02 | Enviar body inválido ou sem campo obrigatório, inclusive com campos extras, usando ID de evento inexistente | 422 `invalid_request`, provando validação do body antes da consulta do evento |
 | F06-C05 | PRD-API-02 | Body válido para ID inexistente/draft/cancelled | 404 `event_not_available` |
 | F06-C06 | PRD-API-02 | Comprar em evento sem vaga | 409 `sold_out` |
 | F06-C07 | PRD-API-03 / PRD-X08 | Comparar compra web e API para mesmo evento; consultar listagem e painel | Ambos usam regra única e reduzem disponibilidade corretamente |
