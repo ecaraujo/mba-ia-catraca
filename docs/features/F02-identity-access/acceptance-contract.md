@@ -10,7 +10,7 @@ Clone limpo, Docker/Compose; seed F01 com organizer A/B e participante; usuário
 
 | ID | Critério PRD | Verificação/evidência | Resultado esperado |
 |---|---|---|---|
-| F02-C01 | PRD-IAM-01 | Criar participante com nome/e-mail/senha, autenticar e sair pela interface | Conta criada; login válido; logout encerra sessão |
+| F02-C01 | PRD-IAM-01 | A partir da vitrine, localizar Entrar/Criar conta; criar participante com nome/e-mail/senha; autenticar e sair pela navegação | Conta criada; login participante redireciona à vitrine; links de Meus ingressos/Sair aparecem; logout encerra sessão |
 | F02-C02 | PRD-IAM-01 | Tentar cadastro inválido e e-mail duplicado; conferir senha armazenada | Erros seguros, sem duplicação e senha não armazenada em texto claro |
 | F02-C03 | PRD-IAM-02 | Tentar fluxo/rota de cadastro organizador e revisar contas após tentativa | Nenhum organizador criado pelo produto; seed continua fonte dos organizadores |
 | F02-C04 | PRD-IAM-03 | Como B, abrir URL de gestão de evento de A e tentar mutação; conferir lista | Nenhum dado de A exposto e nenhuma mutação efetivada |

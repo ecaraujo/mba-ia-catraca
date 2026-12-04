@@ -1,20 +1,18 @@
-<!doctype html>
-<html lang="pt-br">
-  <head><meta charset="utf-8"><title>Meus eventos | Catraca</title></head>
-  <body>
-    <main>
-      <h1>Meus eventos</h1>
-      <p><a href="{% url 'events:create' %}">Criar evento</a></p>
-      <ul>
-        {% for event in events %}
-          <li>
-            <a href="{% url 'events:manage' event_id=event.pk %}">{{ event.name }}</a>
-            <span>{{ event.get_status_display }}</span>
-          </li>
-        {% empty %}
-          <li>Nenhum evento criado.</li>
-        {% endfor %}
-      </ul>
-    </main>
-  </body>
-</html>
+{% extends "base.html" %}
+{% block title %}Meus eventos | Catraca{% endblock %}
+{% block content %}
+  <main>
+    <h1>Meus eventos</h1>
+    <p><a href="{% url 'events:create' %}">Criar evento</a></p>
+    <ul>
+      {% for event in events %}
+        <li>
+          <a href="{% url 'events:manage' event_id=event.pk %}">{{ event.name }}</a>
+          <span>{{ event.get_status_display }}</span>
+        </li>
+      {% empty %}
+        <li>Nenhum evento criado.</li>
+      {% endfor %}
+    </ul>
+  </main>
+{% endblock %}

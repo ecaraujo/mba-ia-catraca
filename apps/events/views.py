@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from apps.accounts.authorization import organizer_owned, organizer_required
@@ -127,6 +128,18 @@ def manage_event(request, event_id):
         try:
             update_event(event_id=event.pk, values=values)
         except ValidationError as exc:
+            event.refresh_from_db()
+            form = EventForm(
+                {
+                    "name": event.name,
+                    "starts_at": timezone.localtime(event.starts_at).strftime("%Y-%m-%dT%H:%M"),
+                    "location": event.location,
+                    "capacity": event.capacity,
+                    "price": event.price_display,
+                },
+                instance=event,
+            )
+            form.is_valid()
             form.add_error(None, exc)
         else:
             messages.success(request, "Evento atualizado.")

@@ -2,13 +2,13 @@
 
 ## 1. Role-based web navigation (F02/F03)
 
-- [ ] 1.1 Add a shared role-aware navigation template; migrate storefront, tickets, organizer list/management/forms, login, and registration pages to extend it; verify visitor/participant/organizer links and CSRF logout with Django Client/Playwright tests.
-- [ ] 1.2 Redirect organizers to `/organizer/events/` and participants to `/` after login while respecting only safe same-host `next` targets; add success, role-default, safe-next and external-next tests; keep R13 backend authorization tests passing.
-- [ ] 1.3 Update F02/F03 acceptance-contract rows for UI discoverability and login destinations; verify each added expectation has an automated test and contract mappings remain valid.
+- [x] 1.1 Add a shared role-aware navigation template; migrate storefront, tickets, organizer list/management/forms, login, and registration pages to extend it; verify visitor/participant/organizer links and CSRF logout with Django Client/Playwright tests. Verified by `bash scripts/gates.sh` (Git Bash + Docker): 100 passed.
+- [x] 1.2 Redirect organizers to `/organizer/events/` and participants to `/` after login while respecting only safe same-host `next` targets; add success, role-default, safe-next and external-next tests; keep R13 backend authorization tests passing. Verified by `tests/test_identity_access.py` in the full Docker gate: 7 passed, including R13 authorization and role redirects.
+- [x] 1.3 Update F02/F03 acceptance-contract rows for UI discoverability and login destinations; verify each added expectation has an automated test and contract mappings remain valid. Verified by the new `test_navigation_links_are_limited_by_role`, existing Playwright registration/login/logout flow, and strict OpenSpec validation.
 
 ## 2. Event edit feedback (F03)
 
-- [ ] 2.1 Restore the event object from storage after a rejected service update while retaining form errors; add a capacity-below-occupancy regression test asserting both saved values and rejection feedback, then run the F03 Docker tests.
+- [x] 2.1 Restore the event object from storage after a rejected service update while retaining form errors; add a capacity-below-occupancy regression test asserting both saved values and rejection feedback, then run the F03 Docker tests. `tests/test_event_management.py`: 20 passed in Docker; full suite: 100 passed.
 
 ## 3. Inventory ownership and check-in normalization (F04)
 

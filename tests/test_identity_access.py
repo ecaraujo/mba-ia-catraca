@@ -76,6 +76,7 @@ def test_login_normalizes_email_allows_seeded_roles_and_logout_is_post_only():
         {"username": "  PARTICIPANT@Example.Test ", "password": "Valid-pass-98765"},
     )
     assert good_login.status_code == 302
+    assert good_login["Location"] == "/"
     assert int(client.session["_auth_user_id"]) == participant.id
     assert client.get(reverse("accounts:logout")).status_code == 405
     assert client.post(reverse("accounts:logout")).status_code == 302
@@ -85,7 +86,13 @@ def test_login_normalizes_email_allows_seeded_roles_and_logout_is_post_only():
         login_url, {"username": organizer.email.upper(), "password": "Valid-pass-98765"}
     )
     assert organizer_login.status_code == 302
+    assert organizer_login["Location"] == "/organizer/events/"
     assert int(client.session["_auth_user_id"]) == organizer.id
+    organizer_page = client.get(organizer_login["Location"])
+    assert b"Criar evento" in organizer_page.content
+    assert b"Meus ingressos" not in organizer_page.content
+    assert b'name="csrfmiddlewaretoken"' in organizer_page.content
+    client.post(reverse("accounts:logout"))
 
 
 def test_registration_is_csrf_protected():
@@ -108,6 +115,61 @@ def test_registration_rejects_invalid_email_and_weak_password():
     assert "email" in response.context["form"].errors
     assert "password" in response.context["form"].errors
     assert not User.objects.exists()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("next_target", "expected"),
+    [("/tickets/", "/tickets/"), ("https://outside.example/", "/")],
+)
+def test_login_honors_safe_next_and_ignores_external_next(next_target, expected):
+    User.objects.create_user(
+        email="redirect@example.test", password="Valid-pass-98765", name="Redirect"
+    )
+    response = Client().post(
+        f"{reverse('accounts:login')}?next={next_target}",
+        {"username": "redirect@example.test", "password": "Valid-pass-98765"},
+    )
+    assert response.status_code == 302
+    assert response["Location"] == expected
+
+
+@pytest.mark.django_db
+def test_navigation_links_are_limited_by_role():
+    participant = User.objects.create_user(
+        email="nav-participant@example.test", password="Valid-pass-98765", name="P"
+    )
+    organizer = User.objects.create_user(
+        email="nav-organizer@example.test",
+        password="Valid-pass-98765",
+        name="O",
+        role=User.Role.ORGANIZER,
+    )
+    visitor_client = Client()
+    for path in (
+        "/",
+        reverse("accounts:login"),
+        reverse("accounts:register"),
+    ):
+        visitor = visitor_client.get(path)
+        assert b'href="/accounts/login/">Entrar' in visitor.content
+        assert b'href="/accounts/register/">Criar conta' in visitor.content
+
+    participant_client = Client()
+    participant_client.force_login(participant)
+    participant_page = participant_client.get("/")
+    assert b"Meus ingressos" in participant_page.content
+    assert b"Sair" in participant_page.content
+    assert b"Meus eventos" not in participant_page.content
+    assert b"Criar evento" not in participant_page.content
+
+    organizer_client = Client()
+    organizer_client.force_login(organizer)
+    organizer_page = organizer_client.get(reverse("events:organizer_events"))
+    assert b"Meus eventos" in organizer_page.content
+    assert b"Criar evento" in organizer_page.content
+    assert b"Sair" in organizer_page.content
+    assert b"Meus ingressos" not in organizer_page.content
 
 
 @pytest.mark.django_db

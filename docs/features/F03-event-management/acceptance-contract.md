@@ -17,7 +17,7 @@ Clone e serviços via harness F01; organizadores A/B da seed; avaliador independ
 | F03-C05 | PRD-EVENT-03 / PRD-REPORT-02 | Alterar preço entre duas compras e comparar valores congelados | Ticket antigo preserva preço anterior; ticket novo usa novo preço |
 | F03-C06 | PRD-EVENT-04 / PRD-IAM-03 | Acessar a URL própria como A, depois como B/participante/visitante | Apenas A vê controles e dados; acesso não autorizado sem vazamento |
 | F03-C07 | PRD-X02 | Subir ambiente limpo e validar evento contra contrato de IDs/estado F01 | Migração, seed e identificadores compatíveis sem redefinição |
-| F03-C08 | Enunciado, passo 11 / PRD-EVENT-04 / PRD-IAM-03 | A/B consultam a lista de eventos do organizador; participante e visitante tentam acessá-la | Cada organizador vê seus eventos e não vê eventos de outros; não-organizadores não recebem dados |
+| F03-C08 | Enunciado, passo 11 / PRD-EVENT-04 / PRD-IAM-03 | Após login, navegar pela barra para Meus eventos; A/B consultam a lista; participante e visitante tentam acessar a área pela URL | Organizador é encaminhado para a gestão e encontra navegação para Meus eventos/Criar evento/Sair; cada um vê só os próprios eventos; não-organizadores não recebem dados |
 
 ## Evidência e veredito
 
