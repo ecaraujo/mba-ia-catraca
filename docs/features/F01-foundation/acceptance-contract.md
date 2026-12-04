@@ -1,6 +1,6 @@
 # F01 — Contrato de avaliação independente
 
-Status: a validação Linux/macOS foi executada nos workflows `ubuntu-latest` do PR #24. O relatório mais recente, `reports/2026-12-04-8c93803-independent-linux.md`, registrou C01–C07 PASS e C08 FAIL por incoerência do estado, que ainda apontava para a avaliação Windows. F01 permanece `in_progress` até corrigir o estado e obter novo relatório independente PASS.
+Status: a reavaliação independente no relatório `reports/2026-12-04-cb4d485-independent-state-recheck.md` registrou C01–C08 PASS no commit `cb4d4850e31ffd0a78d64de2ab138670a4669f9b`, usando evidência dos workflows `ubuntu-latest` do PR #24. O estado F01 está `approved` e aponta para esse relatório integrado pelo PR #28.
 
 ## Pré-requisitos
 
