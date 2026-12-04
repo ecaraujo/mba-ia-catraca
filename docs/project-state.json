@@ -113,13 +113,13 @@
         "F05",
         "F06"
       ],
-      "status": "in_progress",
+      "status": "approved",
       "openSpecChangeId": "f07-cancellation-reporting",
       "branch": "main",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/26",
-      "evaluatedCommit": "e9a7725adadbc43ecc8a69bc8e9ff0840c2cb209",
-      "latestEvaluationResult": "FAIL",
-      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-04-e9a7725-independent.md",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/30",
+      "evaluatedCommit": "e1eb1c1cf12ea3a02b1f68cb7dbffb0719c6cd63",
+      "latestEvaluationResult": "PASS",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-04-e1eb1c1-independent.md",
       "blockers": []
     }
   ]
