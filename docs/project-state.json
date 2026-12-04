@@ -8,13 +8,13 @@
       "name": "Foundation and Harness",
       "wave": 0,
       "dependsOn": [],
-      "status": "approved",
+      "status": "in_progress",
       "openSpecChangeId": "f01-foundation-and-harness",
       "branch": "main",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/17",
-      "evaluatedCommit": "160925c4046bd068eebb79068b860b7ecd56283f",
-      "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-04-160925c-independent.md",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/25",
+      "evaluatedCommit": "8c93803c8501e684d25663b0f7d7f6413f7ade72",
+      "latestEvaluationResult": "FAIL",
+      "latestEvaluationReport": "docs/features/F01-foundation/reports/2026-12-04-8c93803-independent-linux.md",
       "blockers": []
     },
     {
@@ -116,10 +116,10 @@
       "status": "in_progress",
       "openSpecChangeId": "f07-cancellation-reporting",
       "branch": "main",
-      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/9",
-      "evaluatedCommit": "6e8260b49f2b7fef1c1c88f93ecb578bd1f7622c",
-      "latestEvaluationResult": "PASS",
-      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-04-6e8260b-independent.md",
+      "pullRequest": "https://github.com/ecaraujo/mba-ia-catraca/pull/26",
+      "evaluatedCommit": "e9a7725adadbc43ecc8a69bc8e9ff0840c2cb209",
+      "latestEvaluationResult": "FAIL",
+      "latestEvaluationReport": "docs/features/F07-cancellation-reporting/reports/2026-12-04-e9a7725-independent.md",
       "blockers": []
     }
   ]
