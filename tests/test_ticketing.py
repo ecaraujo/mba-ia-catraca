@@ -170,7 +170,7 @@ def test_checkin_order_and_status_independence(
         status=ticket_status,
         checked_in=checked_in,
     )
-    result = check_in_ticket(event_id=event.pk, code=ticket.code)
+    result = check_in_ticket(event_id=event.pk, code=f"  {ticket.code.lower()}  ")
     assert result.message == expected
     ticket.refresh_from_db()
     assert ticket.status == ticket_status

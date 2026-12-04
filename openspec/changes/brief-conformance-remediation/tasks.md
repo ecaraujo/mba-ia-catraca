@@ -12,9 +12,9 @@
 
 ## 3. Inventory ownership and check-in normalization (F04)
 
-- [ ] 3.1 Centralize occupied-seat counting in `apps.ticketing.services`, route event availability/capacity checks through that function, and remove unused duplicate capacity helpers; run event-management, ticketing, payment, cancellation and reporting tests in Docker.
-- [ ] 3.2 Normalize check-in codes by trimming and uppercasing while retaining R10 precedence/messages; add lower-case/whitespace success and state-precedence tests and run the F04 Docker tests.
-- [ ] 3.3 Update the F04 acceptance-contract check-in verification and confirm its existing PRD/R10 mappings remain accurate.
+- [x] 3.1 Centralize occupied-seat counting in `apps.ticketing.services`, route event availability/capacity checks through that function, and remove unused duplicate capacity helpers; `bash scripts/gates.sh` via Git Bash + Docker passed all 100 tests, including event, ticketing, payment, cancellation and reporting.
+- [x] 3.2 Normalize check-in codes by trimming and uppercasing while retaining R10 precedence/messages; parameterized ticketing tests cover lower-case/whitespace codes across R10 states. Full Docker gate: 100 passed.
+- [x] 3.3 Update the F04 acceptance-contract check-in verification and confirm its existing PRD/R10 mappings remain accurate. F04-C07 now documents normalized code input; R10 ordering/messages remain unchanged and covered by `test_checkin_order_and_status_independence`.
 
 ## 4. Partner API compatibility (F06)
 
