@@ -1,4 +1,5 @@
 .env
+.eval-*/
 .worktrees/
 .venv/
 .pytest_cache/

@@ -29,6 +29,7 @@ PRD: `docs/PRD.md`; matrix: `docs/traceability.md`; architecture/ADRs: `docs/arc
 - **Implementer:** works only on assigned feature branch/worktree; reads upstream provides/consumes contracts; adds tests/docs with the feature; leaves evaluator reports to evaluator.
 - **Independent evaluator:** new session/context (or genuinely fresh subagent); does not rely on implementer claims, executes exact contract, records actual evidence, does not repair code.
 - **Integrator:** merges real PRs, resolves conflicts, runs cross-feature/regression suite on main and clone-clean flow.
+- Independent evaluators clone or create worktrees outside the repository or under `.worktrees/`, use a unique `COMPOSE_PROJECT_NAME` and `WEB_PORT`, run `bash scripts/down.sh` when finished, and record the isolation and teardown in the evaluation report. Never reuse or tear down another evaluator's project.
 - The implementer must never evaluate the same feature. Different personas in one continuing context do not qualify. If independent context/GitHub permissions are unavailable, record blocker and hand off; never fabricate PRs, evidence, reports or temporal overlap.
 
 ## Change workflow
