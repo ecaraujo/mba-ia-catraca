@@ -50,9 +50,9 @@
 ## 9. Project state and post-commit reconciliation
 
 - [x] 9.1 State points to newest integrated reports: F01–F07 have their latest PASS reports (#28/#18/#16/#21/#23/#19/#30), all prior FAIL reports remain preserved, and all seven state entries are `completed`. The final clean-clone flow (steps 1–17), Docker gates, restart/seed/login, and prior post-commit C11 evidence passed; the separate post-completion C11 reconciliation and step 18 remain pending.
-- [ ] 9.2 Perform a separate read-only post-commit C11 reconciliation of all seven features, report chronology/immutability, state coherence, and PR integration; store evidence outside `reports/`, then verify the evidence file exists in main.
+- [x] 9.2 Performed the separate read-only post-completion C11 reconciliation of all seven features, report chronology/immutability, state coherence, and PR integration. Evidence is outside `reports/` at `docs/reconciliations/2026-12-04-final-main-c11.md`; PR #34 merged it, and its presence in `main` was verified at `d7a551b0c09670e4be63397ebb6a92b5b699c30a`.
 - [x] 9.3 Reconcile the F01 contract status with the Ubuntu evaluation and project state; preserve C08 FAIL #25, make the state reflect F01 `in_progress`, obtain independent PASS #28, then update state and contract status to `approved`.
 
 ## 10. Final evaluator flow
 
-- [ ] 10.1 From a clean clone of final main, execute evaluator steps 1–18 through the Docker harness. Steps 1–17 passed against `2e291c13e757b54e34e54e8d99a8694753ccbbf1`: two new capacity-5 PostgreSQL API stress rounds each returned exactly 5 HTTP 202 plus 25 HTTP 409; gates passed (102 tests); down/re-up, repeated seed, three seed logins, and final teardown passed. After the completed-state PR merges, perform step 18 and the separate post-completion C11 reconciliation.
+- [x] 10.1 From a clean clone, evaluator steps 1–17 passed against `2e291c13e757b54e34e54e8d99a8694753ccbbf1`: two new capacity-5 PostgreSQL API stress rounds each returned exactly 5 HTTP 202 plus 25 HTTP 409; gates passed (102 tests); down/re-up, repeated seed, three seed logins, and final teardown passed. Step 18 and post-completion C11 passed read-only against `e79a651c9ecd147096bb820a94eb018970f5a199`; evidence was integrated in PR #34 and verified in `main` at `d7a551b0c09670e4be63397ebb6a92b5b699c30a`.
