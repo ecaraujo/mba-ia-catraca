@@ -50,7 +50,7 @@ Chave local da API parceira: `catraca-partner-local-key` (`X-Api-Key`).
 - Brief: `docs/enunciado.md`.
 - PRD: `docs/PRD.md`; rastreabilidade: `docs/traceability.md`.
 - Contratos compartilhados: `docs/architecture/contracts.md`; arquitetura/ADRs/diagramas: `docs/architecture/`.
-- Estado: `docs/project-state.json` (schema: `docs/project-state.schema.json`); instruções de agentes: `AGENTS.md`.
+- Estado: `docs/project-state.json` (schema: `docs/project-state.schema.json`); instruções de agentes: `AGENTS.md` e [CLAUDE.md](CLAUDE.md).
 - Features (cada diretório contém `proposal.md`, `design.md`, `specs/` e `tasks.md`):
 
 | Feature | OpenSpec change | Contrato independente | Relatórios |
@@ -90,16 +90,7 @@ A validação do histórico Git local encontrou F02 e F03 em branches e worktree
 
 Os dois commits de implementação são ramos irmãos do mesmo baseline; os worktrees existiram simultaneamente e a integração de F03 incorporou F02. Isso comprova atividade de implementação paralela na Wave 1, mas não integração por PR dessa wave, pois não há PR dedicado de F03. A evidência que atende ao critério de integração por PR está na tabela da Wave 3 acima.
 
-## Decisões técnicas
-
-## Regras de entrega e decisões
-
-- [x] Sem deploy remoto, gateway real, app mobile, e-mail ou notificações.
-- [x] Sem cartão real; PAN não é persistido nem incluído em logs ou relatórios.
-- [x] Dinheiro é inteiro em centavos; PostgreSQL real comprova concorrência.
-- [x] Autorização no backend, negação por padrão e escopo por proprietário.
-- [x] Mudança de feature passa pelo OpenSpec, branch e PR; tarefas só são concluídas após implementação/verificação.
-- [x] Avaliador independente usa contexto novo; relatórios são evidência imutável, correções geram relatório novo.
+## Decisões
 
 O monólito Django e PostgreSQL mantêm regras web/API e invariantes transacionais em um único domínio, reduzindo duplicação e permitindo que o banco serialize vendas concorrentes. PostgreSQL real é obrigatório porque SQLite, mocks e locks locais não provam R07. A compra bloqueia a linha do evento com `select_for_update`, conta tickets pending e confirmed e cria o ticket pending e a tentativa/outbox na mesma transação; a suíte repete 30 solicitações concorrentes contra capacidade 5 e espera exatamente 5 HTTP 202 e 25 HTTP 409.
 
@@ -110,3 +101,14 @@ O avaliador independente não implementa nem corrige a feature que avalia. Avali
 O Compose inicia Gunicorn com um worker para manter comportamento simples e determinístico no MVP. Em `config/settings/base.py`, `DEBUG=false` habilita redirecionamento HTTPS e cookies seguros; o Compose local ativa `DEBUG` para servir HTTP em localhost. Não altere workers, tempos do gateway ou a configuração de segurança para satisfazer testes.
 
 Consulte `docs/architecture/contracts.md`, `docs/architecture/adr/`, `docs/architecture/architecture.md`, `AGENTS.md` e os `integration.md` por feature para os contratos e a justificativa detalhada.
+
+## Regras de entrega
+
+- Este repositório contém um único projeto; a entrega integrada fica na branch `main`.
+- Os PRs da Wave 3 paralela, [#1 F05](https://github.com/ecaraujo/mba-ia-catraca/pull/1) e [#3 F06](https://github.com/ecaraujo/mba-ia-catraca/pull/3), estão mergeados e continuam visíveis no GitHub; as branches podem ser apagadas depois do merge.
+- Relatórios de avaliação são imutáveis depois do commit que os criou. Cada nova avaliação gera um arquivo novo.
+- Sem deploy remoto, gateway real, app mobile, e-mail ou notificações.
+- Sem cartão real; PAN não é persistido nem incluído em logs ou relatórios.
+- Dinheiro é inteiro em centavos; PostgreSQL real comprova concorrência.
+- Autorização no backend, negação por padrão e escopo por proprietário.
+- Mudança de feature passa pelo OpenSpec, branch e PR; tarefas só são concluídas após implementação/verificação.
