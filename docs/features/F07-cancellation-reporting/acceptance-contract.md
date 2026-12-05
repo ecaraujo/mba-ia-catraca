@@ -1,6 +1,6 @@
 # F07 — Contrato de avaliação independente
 
-Status: a reavaliação independente mais recente, `reports/2026-12-04-e1eb1c1-independent.md`, registrou C01–C12 PASS no commit `e1eb1c1cf12ea3a02b1f68cb7dbffb0719c6cd63`, incluindo C11 pré-veredito F01–F06. O relatório anterior FAIL C11 de `reports/2026-12-04-e9a7725-independent.md` permanece imutável. O estado será atualizado após integração do relatório #30; F07 só pode ficar `completed` depois da reconciliação C11 pós-commit e do fluxo final.
+Status: a reavaliação independente mais recente, `reports/2026-12-04-e1eb1c1-independent.md`, registrou C01–C12 PASS no commit `e1eb1c1cf12ea3a02b1f68cb7dbffb0719c6cd63`, incluindo C11 pré-veredito F01–F06. O relatório anterior FAIL C11 de `reports/2026-12-04-e9a7725-independent.md` permanece imutável. O relatório #30 foi integrado; a reconciliação C11 pré-closeout consta em `docs/reconciliations/2026-12-04-postcommit-c11.md`. O fluxo cross-feature em clone limpo passou nos passos 1–17 e os gates passaram no commit `2e291c13e757b54e34e54e8d99a8694753ccbbf1`; F07 passa a `completed` no closeout que registra esses resultados. A checagem do passo 18 e a reconciliação C11 após o estado `completed` serão registradas separadamente antes do encerramento da change.
 
 ## Pré-requisitos
 
